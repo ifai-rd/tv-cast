@@ -8,10 +8,15 @@ ffmpeg -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=30 -f lavfi -i
 ffmpeg -loglevel error -y -f lavfi -i sine=frequency=330 -t 60 -c:a libmp3lame media/music.mp3
 ffmpeg -loglevel error -y -f lavfi -i "gradients=size=1920x1080:c0=0x8fc3e6:c1=0xffb58a:duration=1" -frames:v 1 media/photo.jpg \
   || ffmpeg -loglevel error -y -f lavfi -i color=c=0x8fc3e6:size=1920x1080 -frames:v 1 media/photo.jpg
-(cd media && python3 -m http.server 8000 >/dev/null 2>&1 &)
+python3 -m http.server 8000 --directory media >/dev/null 2>&1 </dev/null &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null' EXIT
 adb install -r ../app/build/outputs/apk/release/app-release.apk
 adb shell pm grant com.beam.tv android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 adb shell appops set com.beam.tv SYSTEM_ALERT_WINDOW allow 2>/dev/null || true
 adb logcat -c
 adb forward tcp:49152 tcp:49152
 python3 dlna_smoke.py
+STATUS=$?
+kill $SERVER 2>/dev/null
+exit $STATUS

@@ -1,6 +1,7 @@
 package com.beam.tv.ui.player
 
 import android.os.Build
+import android.view.KeyEvent as AndroidKeyEvent
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -16,7 +17,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +36,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -44,23 +45,17 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -92,7 +87,11 @@ import kotlinx.coroutines.launch
 private const val SEEK_STEP_MS = 10_000L
 
 @Composable
-fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
+fun PlayerScreen(
+    onExit: () -> Unit,
+    onFinished: () -> Unit,
+    registerKeys: (((AndroidKeyEvent) -> Boolean)?) -> Unit,
+) {
     val media by CastCenter.media.collectAsState()
     val state by CastCenter.state.collectAsState()
     val progress by CastCenter.progress.collectAsState()
@@ -121,7 +120,6 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
     var chromeVisible by remember { mutableStateOf(true) }
     var flashIcon by remember { mutableStateOf<ImageVector?>(null) }
     var flashKey by remember { mutableIntStateOf(0) }
-    val focus = remember { FocusRequester() }
 
     fun poke() {
         chromeVisible = true
@@ -133,7 +131,6 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
         flashKey++
     }
 
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     LaunchedEffect(m.uri) { poke() }
     LaunchedEffect(remoteActivity) { if (remoteActivity > 0) poke() }
     LaunchedEffect(interactionAt, state) {
@@ -146,38 +143,45 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
     }
 
     val playable = m.kind != MediaKind.IMAGE
+    val currentState by rememberUpdatedState(state)
+    val currentPlayable by rememberUpdatedState(playable)
+
+    // Keys are taken at the Activity level so they work whatever has focus — including
+    // the first press on devices that start in touch mode.
+    DisposableEffect(Unit) {
+        registerKeys { ev ->
+            when (ev.keyCode) {
+                AndroidKeyEvent.KEYCODE_DPAD_CENTER, AndroidKeyEvent.KEYCODE_ENTER, AndroidKeyEvent.KEYCODE_NUMPAD_ENTER,
+                AndroidKeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, AndroidKeyEvent.KEYCODE_SPACE -> {
+                    if (currentPlayable) {
+                        val willPlay = currentState != TransportState.PLAYING
+                        CastCenter.togglePlay()
+                        flash(if (willPlay) Icons.Rounded.PlayArrow else Icons.Rounded.Pause)
+                    }
+                    poke(); true
+                }
+                AndroidKeyEvent.KEYCODE_MEDIA_PLAY -> { CastCenter.play(); flash(Icons.Rounded.PlayArrow); poke(); true }
+                AndroidKeyEvent.KEYCODE_MEDIA_PAUSE -> { CastCenter.pause(); flash(Icons.Rounded.Pause); poke(); true }
+                AndroidKeyEvent.KEYCODE_DPAD_LEFT, AndroidKeyEvent.KEYCODE_MEDIA_REWIND -> {
+                    if (currentPlayable) { CastCenter.seekBy(-SEEK_STEP_MS); flash(Icons.Rounded.FastRewind) }
+                    poke(); true
+                }
+                AndroidKeyEvent.KEYCODE_DPAD_RIGHT, AndroidKeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> {
+                    if (currentPlayable) { CastCenter.seekBy(SEEK_STEP_MS); flash(Icons.Rounded.FastForward) }
+                    poke(); true
+                }
+                AndroidKeyEvent.KEYCODE_DPAD_UP, AndroidKeyEvent.KEYCODE_DPAD_DOWN,
+                AndroidKeyEvent.KEYCODE_MENU, AndroidKeyEvent.KEYCODE_INFO -> { poke(); true }
+                else -> false
+            }
+        }
+        onDispose { registerKeys(null) }
+    }
 
     Box(
         Modifier
             .fillMaxSize()
             .background(Color.Black)
-            .focusRequester(focus)
-            .focusable()
-            .onPreviewKeyEvent { ev ->
-                if (ev.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (ev.key) {
-                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter, Key.MediaPlayPause, Key.Spacebar -> {
-                        if (playable) {
-                            val willPlay = state != TransportState.PLAYING
-                            CastCenter.togglePlay()
-                            flash(if (willPlay) Icons.Rounded.PlayArrow else Icons.Rounded.Pause)
-                        }
-                        poke(); true
-                    }
-                    Key.MediaPlay -> { CastCenter.play(); flash(Icons.Rounded.PlayArrow); poke(); true }
-                    Key.MediaPause -> { CastCenter.pause(); flash(Icons.Rounded.Pause); poke(); true }
-                    Key.DirectionLeft, Key.MediaRewind -> {
-                        if (playable) { CastCenter.seekBy(-SEEK_STEP_MS); flash(Icons.Rounded.FastRewind) }
-                        poke(); true
-                    }
-                    Key.DirectionRight, Key.MediaFastForward -> {
-                        if (playable) { CastCenter.seekBy(SEEK_STEP_MS); flash(Icons.Rounded.FastForward) }
-                        poke(); true
-                    }
-                    Key.DirectionUp, Key.DirectionDown, Key.Menu, Key.Info -> { poke(); true }
-                    else -> false
-                }
-            },
     ) {
         when (m.kind) {
             MediaKind.VIDEO -> VideoSurface(m)

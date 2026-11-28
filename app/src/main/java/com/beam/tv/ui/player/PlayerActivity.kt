@@ -1,6 +1,7 @@
 package com.beam.tv.ui.player
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,9 +21,24 @@ class PlayerActivity : ComponentActivity() {
                         finish()
                     },
                     onFinished = { finish() },
+                    registerKeys = { keyHandler = it },
                 )
             }
         }
+    }
+
+    private var keyHandler: ((KeyEvent) -> Boolean)? = null
+    private val consumedDown = HashSet<Int>()
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        when (event.action) {
+            KeyEvent.ACTION_DOWN -> if (keyHandler?.invoke(event) == true) {
+                consumedDown += event.keyCode
+                return true
+            }
+            KeyEvent.ACTION_UP -> if (consumedDown.remove(event.keyCode)) return true
+        }
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onStart() {

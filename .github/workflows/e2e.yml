@@ -5,9 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -42,9 +46,18 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash e2e/run.sh
+          script: timeout 900 bash e2e/run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screenshots-${{ matrix.name }}
           path: e2e/shots/
+      - name: Publish screenshots to a branch
+        if: always()
+        run: |
+          [ -d e2e/shots ] || exit 0
+          cd e2e/shots
+          git init -q -b shots
+          git add -A
+          git -c user.name="github-actions" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "e2e ${{ matrix.name }} @ ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shots:e2e-shots/${{ matrix.name }}

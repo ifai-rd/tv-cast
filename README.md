@@ -46,7 +46,7 @@ app/src/main/java/com/beam/tv/
 
 ## 构建
 
-推送到 `main` 时 GitHub Actions 会自动编译 APK（在 Actions 页面下载）；推送 `v*` 标签会发布到 Releases。
+每次推送到 `main`，GitHub Actions 都会自动编译签名好的 APK，并发布为新的 Release（版本号 0.1.构建号）。
 
 本地构建需要 JDK 17 和 Android SDK：
 

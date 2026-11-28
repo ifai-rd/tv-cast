@@ -9,7 +9,7 @@ object Net {
     /** Best LAN IPv4 address: prefers Ethernet / Wi-Fi interfaces over anything else. */
     fun localAddress(): LocalAddress? = try {
         NetworkInterface.getNetworkInterfaces().toList()
-            .filter { it.isUp && !it.isLoopback && !it.isVirtual && it.supportsMulticast() }
+            .filter { runCatching { it.isUp && !it.isLoopback && !it.isVirtual }.getOrDefault(false) }
             .flatMap { nif ->
                 nif.inetAddresses.toList()
                     .filterIsInstance<Inet4Address>()

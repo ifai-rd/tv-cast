@@ -88,7 +88,13 @@ object DlnaRenderer {
         server.start(Upnp.HTTP_PORT)
         http = server
         val location = "http://$ip:${server.port}/description.xml"
-        ssdp = SsdpServer(Prefs.uuid, location, addr.address, addr.iface).also { it.start() }
+        // HTTP control keeps working even if discovery cannot start on this network stack.
+        ssdp = try {
+            SsdpServer(Prefs.uuid, location, addr.address, addr.iface).also { it.start() }
+        } catch (e: Exception) {
+            Log.w(TAG, "SSDP failed to start", e)
+            null
+        }
         boundIp = ip
         _status.value = RendererStatus(true, ip)
         Log.i(TAG, "renderer up at $location")

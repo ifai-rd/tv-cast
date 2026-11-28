@@ -49,7 +49,14 @@ class SsdpServer(
             Log.w(TAG, "setNetworkInterface failed", e)
         }
         s.timeToLive = 4
-        s.joinGroup(InetSocketAddress(group, Upnp.SSDP_PORT), iface)
+        try {
+            s.joinGroup(InetSocketAddress(group, Upnp.SSDP_PORT), iface)
+        } catch (e: Exception) {
+            // Some older kernels / emulators reject an explicit interface; fall back to default routing.
+            Log.w(TAG, "joinGroup on ${iface.name} failed, retrying on default interface", e)
+            @Suppress("DEPRECATION")
+            s.joinGroup(group)
+        }
         socket = s
 
         thread(name = "beam-ssdp-rx", isDaemon = true) { receiveLoop(s) }

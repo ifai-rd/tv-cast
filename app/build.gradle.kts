@@ -50,6 +50,13 @@ android {
         compose = true
         buildConfig = true
     }
+    lint {
+        // Fail the build on any call that would crash on an older Android version (minSdk 21).
+        checkOnly += setOf("NewApi", "InlinedApi")
+        error += setOf("NewApi", "InlinedApi")
+        abortOnError = true
+        checkReleaseBuilds = false
+    }
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }

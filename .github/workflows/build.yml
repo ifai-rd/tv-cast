@@ -26,6 +26,9 @@ jobs:
       - name: Accept SDK licenses
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
+      - name: Check API compatibility (Android 5.0 – 15)
+        run: ./gradlew --no-daemon lintRelease
+
       - name: Build release APK
         run: ./gradlew --no-daemon assembleRelease
 

@@ -15,6 +15,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -84,34 +86,35 @@ fun SettingsScreen() {
         Row(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 96.dp, vertical = 64.dp),
+                .padding(horizontal = Beam.SAFE_H.dp, vertical = Beam.SAFE_V.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Left: device identity, like the tvOS settings hero.
             Column(Modifier.weight(0.42f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
                     Modifier
-                        .size(220.dp)
+                        .size(420.dp)
                         .background(
                             Brush.linearGradient(listOf(Color(0xFF34343E), Color(0xFF121216))),
-                            RoundedCornerShape(48.dp),
+                            RoundedCornerShape(92.dp),
                         )
-                        .border(1.dp, Beam.Hairline, RoundedCornerShape(48.dp)),
+                        .border(1.dp, Beam.Hairline, RoundedCornerShape(92.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Rounded.Tv, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(104.dp))
+                    Icon(Icons.Rounded.Tv, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(210.dp))
                 }
-                VSpace(32.dp)
-                Text(name, style = Beam.Title)
+                VSpace(52.dp)
+                Text(name, style = Beam.Title3)
                 VSpace(6.dp)
-                Text("Beam 投屏 ${BuildConfig.VERSION_NAME}", style = Beam.Caption)
+                Text("Beam 投屏 ${BuildConfig.VERSION_NAME}", style = Beam.Caption1)
             }
-            HSpace(72.dp)
+            HSpace(80.dp)
             LazyColumn(
                 Modifier
                     .weight(0.58f)
                     .focusProperties { canFocus = !editingName },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                contentPadding = PaddingValues(vertical = 24.dp, horizontal = 24.dp),
             ) {
                 item { SectionHeader("通用") }
                 item {
@@ -148,7 +151,7 @@ fun SettingsScreen() {
                         )
                     }
                 }
-                item { VSpace(18.dp); SectionHeader("网络") }
+                item { VSpace(26.dp); SectionHeader("网络") }
                 item { SettingsRow(title = "IP 地址", value = status.ip ?: "未连接", onClick = {}, chevron = false) }
                 item {
                     SettingsRow(
@@ -158,7 +161,7 @@ fun SettingsScreen() {
                         chevron = false,
                     )
                 }
-                item { VSpace(18.dp); SectionHeader("关于") }
+                item { VSpace(26.dp); SectionHeader("关于") }
                 item {
                     SettingsRow(
                         title = "版本",
@@ -186,7 +189,7 @@ fun SettingsScreen() {
 
 @Composable
 private fun SectionHeader(text: String) {
-    Text(text.uppercase(), style = Beam.Overline, modifier = Modifier.padding(start = 24.dp, bottom = 6.dp))
+    Text(text, style = Beam.Caption2.copy(fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(start = 34.dp, bottom = 10.dp))
 }
 
 @Composable
@@ -200,26 +203,26 @@ private fun SettingsRow(
 ) {
     FocusCard(
         onClick = onClick,
-        modifier = modifier.fillMaxWidth().height(68.dp),
-        corner = 14.dp,
-        focusedScale = 1.03f,
+        modifier = modifier.fillMaxWidth().height(88.dp),
+        corner = 18.dp,
+        focusedScale = 1.04f,
         restColor = Color.Transparent,
     ) { focused ->
         val fg = if (focused) Beam.OnFocused else Beam.Primary
-        val sub = if (focused) Beam.OnFocused.copy(alpha = 0.55f) else Beam.Secondary
+        val sub = if (focused) Beam.OnFocusedSecondary else Beam.Secondary
         Row(
-            Modifier.fillMaxSize().padding(horizontal = 24.dp),
+            Modifier.fillMaxSize().padding(horizontal = 34.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, style = Beam.Headline.copy(fontSize = 21.sp, color = fg))
+            Text(title, style = Beam.Callout.copy(color = fg))
             Spacer(Modifier.weight(1f))
-            Text(value, style = Beam.Body.copy(fontSize = 19.sp, color = sub), maxLines = 1)
+            Text(value, style = Beam.Callout.copy(fontWeight = FontWeight.Normal, color = sub), maxLines = 1)
             if (selected) {
-                HSpace(12.dp)
-                Icon(Icons.Rounded.Check, contentDescription = null, tint = if (focused) Beam.Accent else Beam.Primary)
+                HSpace(14.dp)
+                Icon(Icons.Rounded.Check, contentDescription = null, tint = if (focused) Beam.Accent else Beam.Primary, modifier = Modifier.size(36.dp))
             } else if (chevron) {
-                HSpace(8.dp)
-                Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = sub)
+                HSpace(10.dp)
+                Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = sub, modifier = Modifier.size(36.dp))
             }
         }
     }
@@ -242,12 +245,16 @@ private fun NameEditor(current: String, onSave: (String) -> Unit, onCancel: () -
             .background(Beam.Canvas.copy(alpha = 0.96f)),
         contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.width(760.dp)) {
-            Text("设备名称", style = Beam.Title)
-            VSpace(8.dp)
+        Column(Modifier.width(1040.dp)) {
+            Text("设备名称", style = Beam.Title2)
+            VSpace(10.dp)
             Text("手机上看到的电视名字。选一个，或者输入自定义名称。", style = Beam.Body)
-            VSpace(28.dp)
-            LazyColumn(Modifier.height(420.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            VSpace(44.dp)
+            LazyColumn(
+                Modifier.height(700.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(vertical = 12.dp, horizontal = 24.dp),
+            ) {
                 items(PRESETS.size) { i ->
                     val preset = PRESETS[i]
                     SettingsRow(
@@ -262,23 +269,23 @@ private fun NameEditor(current: String, onSave: (String) -> Unit, onCancel: () -
                     )
                 }
                 item {
-                    VSpace(12.dp)
+                    VSpace(18.dp)
                     Box(
                         Modifier
                             .fillMaxWidth()
-                            .height(68.dp)
-                            .background(Beam.Glass, RoundedCornerShape(14.dp))
-                            .padding(horizontal = 24.dp),
+                            .height(88.dp)
+                            .background(Beam.Glass, RoundedCornerShape(18.dp))
+                            .padding(horizontal = 34.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
                         if (custom.isEmpty()) {
-                            Text("自定义名称…（按确认键输入）", style = Beam.Body.copy(color = Beam.Tertiary))
+                            Text("自定义名称…（按确认键输入）", style = Beam.Callout.copy(fontWeight = FontWeight.Normal, color = Beam.Tertiary))
                         }
                         BasicTextField(
                             value = custom,
                             onValueChange = { custom = it.take(32) },
                             singleLine = true,
-                            textStyle = Beam.Headline.copy(fontSize = 21.sp),
+                            textStyle = Beam.Callout,
                             cursorBrush = SolidColor(Beam.Accent),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(onDone = {

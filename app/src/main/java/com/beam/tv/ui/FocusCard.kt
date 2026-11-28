@@ -26,8 +26,8 @@ import com.beam.tv.ui.theme.Beam
 fun FocusCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    corner: Dp = 22.dp,
-    focusedScale: Float = 1.08f,
+    corner: Dp = 28.dp,
+    focusedScale: Float = 1.1f,
     restColor: Color = Beam.Glass,
     content: @Composable BoxScope.(focused: Boolean) -> Unit,
 ) {
@@ -48,7 +48,7 @@ fun FocusCard(
         ),
         scale = ClickableSurfaceDefaults.scale(focusedScale = focusedScale, pressedScale = focusedScale - 0.04f),
         glow = ClickableSurfaceDefaults.glow(
-            focusedGlow = Glow(elevationColor = Color.Black.copy(alpha = 0.6f), elevation = 24.dp),
+            focusedGlow = Glow(elevationColor = Color.Black.copy(alpha = 0.6f), elevation = 44.dp),
         ),
     ) {
         content(focused)

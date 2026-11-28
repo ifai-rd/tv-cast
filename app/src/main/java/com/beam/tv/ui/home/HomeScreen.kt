@@ -58,7 +58,7 @@ fun HomeScreen(onGuide: (Guide) -> Unit, onSettings: () -> Unit, interactive: Bo
     Column(
         Modifier
             .fillMaxSize()
-            .padding(horizontal = 88.dp, vertical = 56.dp)
+            .padding(horizontal = Beam.SAFE_H.dp, vertical = Beam.SAFE_V.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             AppMark()
@@ -70,25 +70,38 @@ fun HomeScreen(onGuide: (Guide) -> Unit, onSettings: () -> Unit, interactive: Bo
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             val ready = status.running
-            StatusDot(if (ready) Beam.Green else Beam.Orange, pulsing = true)
-            HSpace(6.dp)
+            StatusDot(if (ready) Beam.Green else Beam.Orange, pulsing = true, size = 14.dp)
+            HSpace(4.dp)
             Text(
                 if (ready) "准备就绪 · 可以接收投屏" else "正在等待网络连接…",
-                style = Beam.Overline.copy(color = Beam.Secondary, letterSpacing = 1.sp),
+                style = Beam.Caption1.copy(color = Beam.Secondary),
             )
         }
-        VSpace(14.dp)
-        Text(name, style = Beam.Display, maxLines = 1)
+        VSpace(18.dp)
+        Text(name, style = Beam.Hero, maxLines = 1)
         VSpace(14.dp)
         Text(
             "在手机上打开视频、音乐或相册 App，点击「投屏」或「TV」图标，选择「$name」即可。",
             style = Beam.Body,
-            modifier = Modifier.widthIn(max = 720.dp),
+            modifier = Modifier.widthIn(max = 1300.dp),
+        )
+        VSpace(22.dp)
+        Text(
+            buildString {
+                append(if (status.running) "DLNA 已开启" else "DLNA 未就绪")
+                status.ip?.let { append(" · ").append(it) }
+                append(" · 无广告")
+            },
+            style = Beam.Caption2,
         )
 
-        VSpace(52.dp)
+        Spacer(Modifier.weight(1.2f))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+        // Inset by 20 so the 1.1× focus scale stays inside the safe area.
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(40.dp),
+        ) {
             Guide.entries.forEachIndexed { index, g ->
                 HomeTile(
                     icon = g.icon,
@@ -112,16 +125,6 @@ fun HomeScreen(onGuide: (Guide) -> Unit, onSettings: () -> Unit, interactive: Bo
                     .onFocusChanged { if (it.isFocused) lastFocused = requesters.lastIndex },
             )
         }
-
-        VSpace(36.dp)
-        Text(
-            buildString {
-                append(if (status.running) "DLNA 已开启" else "DLNA 未就绪")
-                status.ip?.let { append("  ·  ").append(it) }
-                append("  ·  无广告")
-            },
-            style = Beam.Caption,
-        )
     }
 }
 
@@ -130,17 +133,17 @@ private fun AppMark() {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(
             Modifier
-                .size(36.dp)
+                .size(64.dp)
                 .background(
                     Brush.linearGradient(listOf(Color(0xFF3A3A44), Color(0xFF141418))),
-                    RoundedCornerShape(10.dp),
+                    RoundedCornerShape(16.dp),
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Guide.CAST_ICON, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(20.dp))
+            Icon(Guide.CAST_ICON, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(38.dp))
         }
-        HSpace(12.dp)
-        Text("Beam", style = Beam.Headline.copy(fontSize = 24.sp, fontWeight = FontWeight.SemiBold))
+        HSpace(18.dp)
+        Text("Beam", style = Beam.Headline.copy(fontWeight = FontWeight.Bold))
     }
 }
 
@@ -152,20 +155,20 @@ private fun HomeTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FocusCard(onClick = onClick, modifier = modifier.size(width = 248.dp, height = 156.dp)) { focused ->
+    FocusCard(onClick = onClick, modifier = modifier.size(width = 400.dp, height = 230.dp)) { focused ->
         val iconTint by animateColorAsState(if (focused) Beam.Accent else Beam.Primary, label = "tint")
-        Column(Modifier.fillMaxSize().padding(24.dp)) {
-            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(34.dp))
+        Column(Modifier.fillMaxSize().padding(36.dp)) {
+            Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(56.dp))
             Spacer(Modifier.weight(1f))
             Text(
                 title,
-                style = Beam.Headline.copy(color = if (focused) Beam.OnFocused else Beam.Primary),
+                style = Beam.Headline.copy(fontSize = 36.sp, color = if (focused) Beam.OnFocused else Beam.Primary),
                 maxLines = 1,
             )
             VSpace(4.dp)
             Text(
                 subtitle,
-                style = Beam.Caption.copy(color = if (focused) Beam.OnFocused.copy(alpha = 0.6f) else Beam.Tertiary),
+                style = Beam.Caption2.copy(color = if (focused) Beam.OnFocusedSecondary else Beam.Tertiary),
                 maxLines = 1,
             )
         }

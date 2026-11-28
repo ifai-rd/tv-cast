@@ -115,7 +115,7 @@ object CastCenter {
         }
     }
 
-    fun play() = onMain {
+    fun play(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         main.removeCallbacks(closeRunnable)
         val m = _media.value ?: return@onMain
@@ -132,7 +132,7 @@ object CastCenter {
         showPlayer()
     }
 
-    fun pause() = onMain {
+    fun pause(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         val m = _media.value ?: return@onMain
         if (m.kind == MediaKind.IMAGE) setState(TransportState.PAUSED)
@@ -143,7 +143,7 @@ object CastCenter {
     }
 
     /** Stop requested by the phone: keep the screen briefly in case another item follows. */
-    fun stop() = onMain {
+    fun stop(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         playRequested = false
         player?.stop()
@@ -152,19 +152,19 @@ object CastCenter {
         main.postDelayed(closeRunnable, 2_500)
     }
 
-    fun seekTo(ms: Long) = onMain {
+    fun seekTo(ms: Long): Unit = onMain {
         player?.seekTo(ms.coerceAtLeast(0))
         _remoteActivity.value++
     }
 
     // ---- Remote-control actions from the TV UI -------------------------------
 
-    fun togglePlay() = onMain {
+    fun togglePlay(): Unit = onMain {
         val p = player ?: return@onMain
         if (p.isPlaying || (p.playWhenReady && p.playbackState == Player.STATE_BUFFERING)) pause() else play()
     }
 
-    fun seekBy(deltaMs: Long) = onMain {
+    fun seekBy(deltaMs: Long): Unit = onMain {
         val p = player ?: return@onMain
         val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
         p.seekTo((p.currentPosition + deltaMs).coerceIn(0, dur))
@@ -172,7 +172,7 @@ object CastCenter {
     }
 
     /** The viewer pressed Back: end the session now. */
-    fun stopByUser() = onMain {
+    fun stopByUser(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         main.removeCallbacks(closeRunnable)
         player?.stop()

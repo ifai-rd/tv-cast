@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -28,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -101,9 +103,9 @@ fun Clock(modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.End) {
         Text(
             SimpleDateFormat("HH:mm", Locale.getDefault()).format(date),
-            style = Beam.Headline.copy(fontSize = 28.sp, fontWeight = FontWeight.Medium),
+            style = Beam.Headline.copy(fontWeight = FontWeight.Medium),
         )
-        Text(SimpleDateFormat("M月d日 EEEE", Locale.CHINA).format(date), style = Beam.Caption)
+        Text(SimpleDateFormat("M月d日 EEEE", Locale.CHINA).format(date), style = Beam.Caption2)
     }
 }
 
@@ -134,7 +136,7 @@ fun StatusDot(color: Color, pulsing: Boolean = true, size: Dp = 10.dp) {
 }
 
 @Composable
-fun Spinner(modifier: Modifier = Modifier, size: Dp = 44.dp, color: Color = Beam.Primary) {
+fun Spinner(modifier: Modifier = Modifier, size: Dp = 88.dp, color: Color = Beam.Primary) {
     val t = rememberInfiniteTransition(label = "spin")
     val angle by t.animateFloat(0f, 360f, infiniteRepeatable(tween(900, easing = LinearEasing)), label = "angle")
     Canvas(modifier.size(size)) {
@@ -161,36 +163,50 @@ fun ProgressBar(
 ) {
     val fraction = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val buffered = if (durationMs > 0) (bufferedMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
-    val trackHeight = if (emphasized) 8.dp else 6.dp
+    val trackHeight = 10.dp
     Column(modifier) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(trackHeight)
-                .clip(RoundedCornerShape(50))
-                .background(Color.White.copy(alpha = 0.18f))
-        ) {
+        Box(Modifier.fillMaxWidth().height(24.dp), contentAlignment = Alignment.CenterStart) {
             Box(
                 Modifier
-                    .fillMaxWidth(buffered)
-                    .height(trackHeight)
-                    .background(Color.White.copy(alpha = 0.22f))
-            )
-            Box(
-                Modifier
-                    .fillMaxWidth(fraction)
+                    .fillMaxWidth()
                     .height(trackHeight)
                     .clip(RoundedCornerShape(50))
-                    .background(Color.White.copy(alpha = 0.95f))
-            )
+                    .background(Color.White.copy(alpha = 0.22f))
+            ) {
+                Box(
+                    Modifier
+                        .fillMaxWidth(buffered)
+                        .height(trackHeight)
+                        .background(Color.White.copy(alpha = 0.18f))
+                )
+                Box(
+                    Modifier
+                        .fillMaxWidth(fraction)
+                        .height(trackHeight)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.95f))
+                )
+            }
+            if (emphasized) {
+                // Playhead, as on the tvOS transport bar.
+                Box(Modifier.fillMaxWidth(fraction).height(24.dp), contentAlignment = Alignment.CenterEnd) {
+                    Box(
+                        Modifier
+                            .offset(x = 12.dp)
+                            .size(24.dp)
+                            .shadow(6.dp, CircleShape)
+                            .background(Color.White, CircleShape)
+                    )
+                }
+            }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(16.dp))
         Row(Modifier.fillMaxWidth()) {
-            Text(formatClock(positionMs), style = Beam.Caption.copy(color = Beam.Secondary))
+            Text(formatClock(positionMs), style = Beam.Caption1.copy(color = Beam.Secondary))
             Spacer(Modifier.weight(1f))
             Text(
                 if (durationMs > 0) "-" + formatClock(durationMs - positionMs) else "--:--",
-                style = Beam.Caption.copy(color = Beam.Secondary),
+                style = Beam.Caption1.copy(color = Beam.Secondary),
             )
         }
     }

@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -91,65 +92,63 @@ fun GuideOverlay(guide: Guide, onClose: () -> Unit) {
         Modifier
             .fillMaxSize()
             .background(Beam.Canvas.copy(alpha = 0.94f))
-            .padding(horizontal = 120.dp, vertical = 80.dp),
+            .padding(horizontal = 160.dp, vertical = Beam.SAFE_V.dp),
     ) {
         Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(0.42f)) {
+            Column(Modifier.width(560.dp)) {
                 Box(
                     Modifier
-                        .size(120.dp)
-                        .background(Beam.GlassStrong, RoundedCornerShape(30.dp)),
+                        .size(200.dp)
+                        .background(Beam.GlassStrong, RoundedCornerShape(48.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(guide.icon, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(60.dp))
+                    Icon(guide.icon, contentDescription = null, tint = Beam.Primary, modifier = Modifier.size(104.dp))
                 }
-                VSpace(32.dp)
-                Text(guide.title, style = Beam.Display.copy(fontSize = 52.sp))
+                VSpace(48.dp)
+                Text(guide.title, style = Beam.Title1)
                 VSpace(8.dp)
                 Text(guide.subtitle, style = Beam.Body)
             }
-            HSpace(64.dp)
-            Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(28.dp)) {
+            HSpace(120.dp)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(40.dp)) {
                 guide.steps.forEachIndexed { i, step ->
                     Row(verticalAlignment = Alignment.Top) {
                         Box(
                             Modifier
-                                .size(40.dp)
+                                .size(60.dp)
                                 .background(Beam.GlassStrong, CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("${i + 1}", style = Beam.Headline.copy(fontSize = 19.sp), textAlign = TextAlign.Center)
+                            Text("${i + 1}", style = Beam.Callout, textAlign = TextAlign.Center)
                         }
-                        HSpace(22.dp)
+                        HSpace(30.dp)
                         Text(
                             step,
-                            style = Beam.Body.copy(color = Beam.Primary, fontSize = 21.sp, lineHeight = 32.sp),
-                            modifier = Modifier.padding(top = 4.dp),
+                            style = Beam.Callout.copy(fontWeight = FontWeight.Normal, lineHeight = 44.sp),
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                     }
                 }
                 Box(
                     Modifier
-                        .background(Beam.Glass, RoundedCornerShape(18.dp))
-                        .padding(horizontal = 24.dp, vertical = 18.dp)
+                        .background(Beam.Glass, RoundedCornerShape(22.dp))
+                        .padding(horizontal = 32.dp, vertical = 26.dp)
                 ) {
-                    Text(guide.note, style = Beam.Body.copy(fontSize = 17.sp, lineHeight = 26.sp))
+                    Text(guide.note, style = Beam.Body.copy(fontSize = 27.sp, lineHeight = 38.sp))
                 }
                 VSpace(4.dp)
                 FocusCard(
                     onClick = onClose,
-                    modifier = Modifier.focusRequester(done).width(180.dp),
-                    corner = 14.dp,
+                    modifier = Modifier.focusRequester(done).width(260.dp).height(86.dp),
+                    corner = 18.dp,
                     focusedScale = 1.06f,
                 ) { focused ->
                     Text(
                         "好",
-                        style = Beam.Headline.copy(color = if (focused) Beam.OnFocused else Beam.Primary),
+                        style = Beam.Headline.copy(fontSize = 34.sp, color = if (focused) Beam.OnFocused else Beam.Primary),
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .padding(vertical = 14.dp)
-                            .widthIn(min = 120.dp),
                     )
                 }
             }

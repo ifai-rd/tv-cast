@@ -63,6 +63,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -97,6 +98,7 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
     val progress by CastCenter.progress.collectAsState()
     val error by CastCenter.error.collectAsState()
     val remoteActivity by CastCenter.remoteActivity.collectAsState()
+    val sender by CastCenter.sender.collectAsState()
 
     // Keep the last item on screen while the activity fades out.
     var shown by remember { mutableStateOf(media) }
@@ -180,7 +182,7 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
         when (m.kind) {
             MediaKind.VIDEO -> VideoSurface(m)
             MediaKind.AUDIO -> AudioStage(m, state, progress)
-            MediaKind.IMAGE -> PhotoStage(m)
+            MediaKind.IMAGE -> PhotoStage(m, sender)
         }
 
         if (m.kind == MediaKind.VIDEO) {
@@ -204,8 +206,16 @@ fun PlayerScreen(onExit: () -> Unit, onFinished: () -> Unit) {
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Spinner()
-                VSpace(18.dp)
-                Text("正在加载", style = Beam.Caption.copy(color = Beam.Secondary))
+                VSpace(44.dp)
+                Text("正在打开投屏内容", style = Beam.Title3)
+                VSpace(10.dp)
+                Text(
+                    m.title + (sender?.let { " · 来自 $it" } ?: ""),
+                    style = Beam.Body,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 1400.dp),
+                )
             }
         }
 
@@ -254,30 +264,30 @@ private fun VideoChrome(m: MediaInfo, state: TransportState, progress: Progress)
                     1f to Color.Black.copy(alpha = 0.85f),
                 )
             )
-            .padding(start = 88.dp, end = 88.dp, top = 120.dp, bottom = 56.dp),
+            .padding(start = Beam.SAFE_H.dp, end = Beam.SAFE_H.dp, top = 160.dp, bottom = Beam.SAFE_V.dp),
     ) {
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("正在投屏", style = Beam.Overline.copy(color = Beam.Secondary))
+                Text("正在投屏", style = Beam.Caption1.copy(color = Beam.Secondary))
                 if (state == TransportState.PAUSED) {
-                    HSpace(14.dp)
+                    HSpace(18.dp)
                     Box(
                         Modifier
-                            .background(Color.White.copy(alpha = 0.16f), RoundedCornerShape(50))
-                            .padding(horizontal = 12.dp, vertical = 3.dp)
+                            .background(Color.White.copy(alpha = 0.18f), RoundedCornerShape(50))
+                            .padding(horizontal = 18.dp, vertical = 4.dp)
                     ) {
-                        Text("已暂停", style = Beam.Caption.copy(color = Beam.Primary, fontSize = 13.sp))
+                        Text("已暂停", style = Beam.Caption2.copy(color = Beam.Primary))
                     }
                 }
             }
-            VSpace(8.dp)
+            VSpace(6.dp)
             Text(
                 m.title,
-                style = Beam.Title.copy(fontSize = 32.sp),
+                style = Beam.Title2,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            VSpace(26.dp)
+            VSpace(36.dp)
             ProgressBar(progress.positionMs, progress.durationMs, progress.bufferedMs, emphasized = true)
         }
     }
@@ -312,19 +322,19 @@ private fun AudioStage(m: MediaInfo, state: TransportState, progress: Progress) 
         Row(
             Modifier
                 .fillMaxSize()
-                .padding(horizontal = 128.dp),
+                .padding(horizontal = 160.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
                 Modifier
-                    .size(380.dp)
+                    .size(620.dp)
                     .graphicsLayer { scaleX = artScale; scaleY = artScale }
-                    .shadow(40.dp, RoundedCornerShape(18.dp))
-                    .clip(RoundedCornerShape(18.dp))
+                    .shadow(60.dp, RoundedCornerShape(24.dp))
+                    .clip(RoundedCornerShape(24.dp))
                     .background(Brush.linearGradient(listOf(Color(0xFF3B3B46), Color(0xFF17171C)))),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Beam.Tertiary, modifier = Modifier.size(120.dp))
+                Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = Beam.Tertiary, modifier = Modifier.size(200.dp))
                 if (m.artUri != null) {
                     AsyncImage(
                         model = ImageRequest.Builder(context).data(m.artUri).crossfade(true).build(),
@@ -334,24 +344,26 @@ private fun AudioStage(m: MediaInfo, state: TransportState, progress: Progress) 
                     )
                 }
             }
-            HSpace(80.dp)
-            Column(Modifier.widthIn(max = 620.dp)) {
-                Text("正在播放", style = Beam.Overline.copy(color = Beam.Secondary))
-                VSpace(12.dp)
-                Text(m.title, style = Beam.Title.copy(fontSize = 44.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            HSpace(110.dp)
+            Column(Modifier.widthIn(max = 980.dp)) {
+                Text("正在播放", style = Beam.Caption1.copy(color = Beam.Secondary))
+                VSpace(14.dp)
+                Text(m.title, style = Beam.Title2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 m.artist?.let {
-                    VSpace(8.dp)
-                    Text(it, style = Beam.Body.copy(fontSize = 26.sp, color = Beam.Secondary), maxLines = 1)
+                    VSpace(12.dp)
+                    Text(it, style = Beam.Headline.copy(fontWeight = FontWeight.Medium, color = Beam.Secondary), maxLines = 1)
                 }
                 m.album?.let {
-                    VSpace(4.dp)
-                    Text(it, style = Beam.Body.copy(fontSize = 19.sp, color = Beam.Tertiary), maxLines = 1)
+                    VSpace(6.dp)
+                    Text(it, style = Beam.Callout.copy(fontWeight = FontWeight.Normal, color = Beam.Tertiary), maxLines = 1)
                 }
-                VSpace(48.dp)
+                VSpace(70.dp)
                 ProgressBar(
                     progress.positionMs, progress.durationMs, progress.bufferedMs,
-                    modifier = Modifier.width(560.dp),
+                    modifier = Modifier.width(780.dp),
                 )
+                VSpace(46.dp)
+                Text("确认键 暂停 · 左右键 快退 / 快进 10 秒 · 返回键 结束投屏", style = Beam.Caption2)
             }
         }
     }
@@ -360,7 +372,7 @@ private fun AudioStage(m: MediaInfo, state: TransportState, progress: Progress) 
 // ---- Photos ----------------------------------------------------------------------
 
 @Composable
-private fun PhotoStage(m: MediaInfo) {
+private fun PhotoStage(m: MediaInfo, sender: String?) {
     val context = LocalContext.current
     Crossfade(targetState = m.uri, animationSpec = tween(700), label = "photo") { uri ->
         var loading by remember { mutableStateOf(true) }
@@ -386,6 +398,28 @@ private fun PhotoStage(m: MediaInfo) {
             if (failed) ErrorCard("无法显示这张照片")
         }
     }
+    // Source label: shows briefly, then gets out of the way.
+    var labelVisible by remember(m.uri) { mutableStateOf(true) }
+    LaunchedEffect(m.uri) {
+        delay(4_000)
+        labelVisible = false
+    }
+    Box(Modifier.fillMaxSize().padding(horizontal = Beam.SAFE_H.dp, vertical = Beam.SAFE_V.dp)) {
+        AnimatedVisibility(visible = labelVisible, enter = fadeIn(), exit = fadeOut(tween(800))) {
+            Row(
+                Modifier
+                    .background(Color.Black.copy(alpha = 0.32f), RoundedCornerShape(50))
+                    .padding(horizontal = 22.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("照片", style = Beam.Caption2.copy(color = Color.White))
+                if (sender != null) {
+                    HSpace(14.dp)
+                    Text("来自 $sender", style = Beam.Caption2.copy(color = Color.White.copy(alpha = 0.75f)))
+                }
+            }
+        }
+    }
 }
 
 // ---- Shared overlays -------------------------------------------------------------
@@ -403,7 +437,7 @@ private fun Flash(icon: ImageVector?, key: Int, modifier: Modifier) {
     }
     Box(
         modifier
-            .size(128.dp)
+            .size(200.dp)
             .graphicsLayer {
                 this.alpha = alpha.value
                 scaleX = scale.value
@@ -412,7 +446,7 @@ private fun Flash(icon: ImageVector?, key: Int, modifier: Modifier) {
             .background(Color.Black.copy(alpha = 0.45f), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(64.dp))
+        Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(96.dp))
     }
 }
 
@@ -420,14 +454,14 @@ private fun Flash(icon: ImageVector?, key: Int, modifier: Modifier) {
 private fun ErrorCard(message: String, modifier: Modifier = Modifier) {
     Column(
         modifier
-            .background(Beam.Elevated.copy(alpha = 0.92f), RoundedCornerShape(24.dp))
-            .padding(horizontal = 48.dp, vertical = 36.dp),
+            .background(Beam.Elevated.copy(alpha = 0.92f), RoundedCornerShape(36.dp))
+            .padding(horizontal = 72.dp, vertical = 56.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = Beam.Orange, modifier = Modifier.size(48.dp))
-        VSpace(16.dp)
+        Icon(Icons.Rounded.ErrorOutline, contentDescription = null, tint = Beam.Orange, modifier = Modifier.size(80.dp))
+        VSpace(24.dp)
         Text(message, style = Beam.Headline)
-        VSpace(8.dp)
-        Text("请在手机上重新投屏，或按返回键退出。", style = Beam.Body.copy(fontSize = 17.sp))
+        VSpace(10.dp)
+        Text("请在手机上重新投屏，或按返回键退出。", style = Beam.Body)
     }
 }

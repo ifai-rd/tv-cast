@@ -16,6 +16,7 @@ adb shell pm grant com.beam.tv android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell appops set com.beam.tv SYSTEM_ALERT_WINDOW allow 2>/dev/null || true
 adb logcat -c
 adb forward tcp:49152 tcp:49152
+adb forward tcp:7000 tcp:7000
 python3 dlna_smoke.py
 STATUS=$?
 kill $SERVER 2>/dev/null

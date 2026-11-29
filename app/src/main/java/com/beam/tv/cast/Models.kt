@@ -1,6 +1,9 @@
 package com.beam.tv.cast
 
-enum class MediaKind { VIDEO, AUDIO, IMAGE }
+enum class MediaKind { VIDEO, AUDIO, IMAGE, MIRROR }
+
+/** Which protocol delivered the current item. */
+enum class CastSource { DLNA, AIRPLAY }
 
 data class MediaInfo(
     val uri: String,
@@ -10,6 +13,7 @@ data class MediaInfo(
     val album: String?,
     val artUri: String?,
     val kind: MediaKind,
+    val source: CastSource = CastSource.DLNA,
 )
 
 enum class TransportState(val upnp: String) {

@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.beam.tv"
     compileSdk = 35
+    ndkVersion = "27.0.12077973"
 
     defaultConfig {
         applicationId = "com.beam.tv"
@@ -14,6 +15,26 @@ android {
         targetSdk = 35
         versionCode = (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1)
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+
+        // AirPlay receiver core (UxPlay via JNI). Only loaded on Android 7.0+, so the
+        // native side targets API 24 even though the app itself runs on 5.0+.
+        // -Pbeam.abis=x86,x86_64 lets emulator tests skip the ARM builds.
+        val abis = (project.findProperty("beam.abis") as String?)?.split(",")
+            ?: listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        ndk { abiFilters += abis }
+        externalNativeBuild {
+            cmake {
+                arguments += "-DANDROID_STL=c++_shared"
+                arguments += "-DANDROID_PLATFORM=android-24"
+                arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+        }
     }
 
     signingConfigs {
@@ -49,6 +70,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        prefab = true
     }
     lint {
         // Fail the build on any call that would crash on an older Android version (minSdk 21).
@@ -84,4 +106,28 @@ dependencies {
     implementation("androidx.media3:media3-ui:$media3")
 
     implementation("io.coil-kt:coil-compose:2.7.0")
+    implementation("com.google.oboe:oboe:1.9.3")
+}
+
+// UxPlay is vendored as a submodule; apply the Android fixes from the upstream port
+// (jqssun/android-airplay-server) before CMake configures.
+tasks.register("applyUxplayPatches") {
+    doLast {
+        fun git(vararg args: String): String {
+            val proc = ProcessBuilder("git", "-C", "$projectDir/src/main/cpp/third_party/UxPlay", *args)
+                .redirectErrorStream(true).start()
+            val out = proc.inputStream.bufferedReader().readText()
+            check(proc.waitFor() == 0) { "git ${args.joinToString(" ")} failed:\n$out" }
+            return out
+        }
+        val patches = file("src/main/cpp/patches/UxPlay").listFiles { f -> f.extension == "patch" }!!.sorted()
+        val touched = patches.flatMap { git("apply", "--numstat", it.path).trim().lines() }
+            .map { it.substringAfterLast("\t") }.distinct()
+        git("checkout", "--", *touched.toTypedArray())
+        patches.forEach { git("apply", "--unidiff-zero", it.path) }
+    }
+}
+
+tasks.configureEach {
+    if (name.startsWith("configureCMake")) dependsOn("applyUxplayPatches")
 }

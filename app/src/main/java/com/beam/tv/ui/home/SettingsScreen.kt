@@ -62,6 +62,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.beam.tv.BuildConfig
 import com.beam.tv.Prefs
+import com.beam.tv.airplay.AirPlay
 import com.beam.tv.dlna.DlnaRenderer
 import com.beam.tv.ui.FocusCard
 import com.beam.tv.ui.HSpace
@@ -74,6 +75,7 @@ fun SettingsScreen() {
     val name by Prefs.deviceName.collectAsState()
     val autoStart by Prefs.autoStart.collectAsState()
     val status by DlnaRenderer.status.collectAsState()
+    val airplay by AirPlay.status.collectAsState()
     var editingName by remember { mutableStateOf(false) }
     var overlayAllowed by remember { mutableStateOf(canDrawOverlays(context)) }
     var overlayHint by remember { mutableStateOf<String?>(null) }
@@ -155,8 +157,16 @@ fun SettingsScreen() {
                 item { SettingsRow(title = "IP 地址", value = status.ip ?: "未连接", onClick = {}, chevron = false) }
                 item {
                     SettingsRow(
-                        title = "接收协议",
-                        value = if (status.running) "DLNA · 已开启" else "DLNA · 未就绪",
+                        title = "DLNA",
+                        value = if (status.running) "已开启" else "未就绪",
+                        onClick = {},
+                        chevron = false,
+                    )
+                }
+                item {
+                    SettingsRow(
+                        title = "AirPlay",
+                        value = AirPlay.label(airplay),
                         onClick = {},
                         chevron = false,
                     )
@@ -179,6 +189,7 @@ fun SettingsScreen() {
                 onSave = {
                     Prefs.setDeviceName(it)
                     DlnaRenderer.reannounce()
+                    AirPlay.restart(context)
                     editingName = false
                 },
                 onCancel = { editingName = false },

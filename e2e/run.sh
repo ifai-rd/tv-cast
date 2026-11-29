@@ -14,6 +14,9 @@ trap 'kill $SERVER 2>/dev/null' EXIT
 adb install -r ../app/build/outputs/apk/release/app-release.apk
 adb shell pm grant com.beam.tv android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 adb shell appops set com.beam.tv SYSTEM_ALERT_WINDOW allow 2>/dev/null || true
+# Slow CI emulators often raise an ANR dialog for the launcher during boot; it steals key focus.
+adb shell settings put global hide_error_dialogs 1 2>/dev/null || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 adb logcat -c
 adb forward tcp:49152 tcp:49152
 adb forward tcp:7000 tcp:7000

@@ -193,6 +193,9 @@ def main():
     check(wait_state("PLAYING", 10), "resume -> PLAYING")
 
     print("== remote keys")
+    focus = adb("shell", "dumpsys", "window", capture=True).decode(errors="replace")
+    focus = next((l.strip() for l in focus.splitlines() if "mCurrentFocus" in l), "?")
+    print("  focus:", focus)
     adb("shell", "input", "keyevent", "DPAD_CENTER")
     check(wait_state("PAUSED_PLAYBACK", 10), "remote OK key pauses")
     adb("shell", "input", "keyevent", "DPAD_CENTER")

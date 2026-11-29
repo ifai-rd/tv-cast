@@ -248,10 +248,17 @@ if __name__ == "__main__":
         failures.append(f"exception: {e!r}")
         print("  FAIL", repr(e))
     log = adb("logcat", "-d", capture=True).decode(errors="replace")
-    crashes = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime: " in l and "com.beam.tv" in l]
+    lines = log.splitlines()
+    # Only our own process counts: system apps on CI images crash on their own sometimes.
+    crashes = [
+        lines[i + 1] for i, l in enumerate(lines[:-1])
+        if "FATAL EXCEPTION" in l and "Process: com.beam.tv" in lines[i + 1]
+    ] + [l for l in lines if ">>> com.beam.tv <<<" in l]
     with open(os.path.join(SHOTS, "logcat.txt"), "w") as f:
         f.write(log)
-    check(not any("FATAL EXCEPTION" in l for l in crashes), "no crashes in logcat")
+    for c in crashes:
+        print("   ", c)
+    check(not crashes, "no Beam crashes in logcat (Java or native)")
     print(f"\n{len(failures)} failure(s)")
     for f in failures:
         print(" -", f)

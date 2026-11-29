@@ -1,0 +1,411 @@
+--------- beginning of main
+11-29 03:25:12.333  2765  2765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:12.334  2765  2765 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:12.347  2765  2765 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:12.349  2765  2765 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:12.358  2765  2765 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:12.358  2765  2765 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:12.358  2765  2765 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:12.362  2765  2765 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+--------- beginning of system
+11-29 03:25:12.364  1615  1627 I ActivityManager: START u0 {flg=0x10000000 cmp=com.beam.tv/.ui.home.MainActivity} from uid 2000 on display 0
+11-29 03:25:12.368  2765  2765 D AndroidRuntime: Shutting down VM
+11-29 03:25:12.372  2775  2775 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:12.379  1615  2033 I ActivityManager: Start proc 2775:com.beam.tv/u0a62 for activity com.beam.tv/.ui.home.MainActivity
+11-29 03:25:12.382  1301  1708 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (147 us)
+11-29 03:25:12.382  1301  1708 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:12.437  1615  1626 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw411dp w866dp h387dp 420dpi nrml long land finger -keyb/v/h -nav/h s.8}
+11-29 03:25:12.541  1615  1630 W art     : Long monitor contention with owner Binder:1615_1 (1626) at void com.android.server.am.ActivityManagerService.attachApplication(android.app.IApplicationThread)(ActivityManagerService.java:6631) waiters=0 in void com.android.server.am.ActivityManagerService.dispatchUidsChanged() for 161ms
+11-29 03:25:12.561  1615  1655 I InputReader: Reconfiguring input devices.  changes=0x00000004
+11-29 03:25:12.561  1615  1655 I InputReader: Device reconfigured: id=0, name='qwerty2', size 1080x2400, orientation 1, mode 1, display id 0
+11-29 03:25:12.561  1615  1655 I InputReader: Reconfiguring input devices.  changes=0x00000004
+11-29 03:25:12.575  2160  2227 D EGL_emulation: eglMakeCurrent: 0x748d1dc49640: ver 3 0 (tinfo 0x748d1dc0cb80)
+11-29 03:25:12.579  1615  1649 I WindowManager: Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:3017 com.android.server.wm.WindowManagerService.relayoutWindow:2897 com.android.server.wm.Session.relayout:215 android.view.IWindowSession$Stub.onTransact:286 com.android.server.wm.Session.onTransact:136 
+11-29 03:25:12.602  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.605  1301  1309 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:12.609  2775  2775 D         : HostConnection::get() New Host Connection established 0x748d1b3b5b20, tid 2775
+11-29 03:25:12.638  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.656  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.723  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.750  2775  2780 I art     : Do partial code cache collection, code=7KB, data=19KB
+11-29 03:25:12.750  2775  2780 I art     : After code cache collection, code=7KB, data=19KB
+11-29 03:25:12.750  2775  2780 I art     : Increasing code cache capacity to 128KB
+11-29 03:25:12.753  2775  2780 I art     : Compiler allocated 9MB to compile void F.p.p(boolean)
+11-29 03:25:12.782  2775  2780 I art     : Do partial code cache collection, code=48KB, data=61KB
+11-29 03:25:12.784  2775  2780 I art     : After code cache collection, code=48KB, data=61KB
+11-29 03:25:12.784  2775  2780 I art     : Increasing code cache capacity to 256KB
+11-29 03:25:12.806  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.816  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:12.896  2775  2780 I art     : Do full code cache collection, code=116KB, data=123KB
+11-29 03:25:12.896  2775  2780 I art     : After code cache collection, code=77KB, data=68KB
+11-29 03:25:12.897  2775  2780 I art     : Compiler allocated 5MB to compile void G0.d.<init>(java.lang.String, y0.G, java.util.List, java.util.List, D0.d, K0.b)
+11-29 03:25:12.902  2775  2792 D         : HostConnection::get() New Host Connection established 0x748d1b3b5b80, tid 2792
+11-29 03:25:12.932  2775  2792 I OpenGLRenderer: Initialized EGL, version 1.4
+11-29 03:25:12.932  2775  2792 D OpenGLRenderer: Swap behavior 1
+11-29 03:25:12.937  2775  2792 D EGL_emulation: eglCreateContext: 0x748d1b3a2740: maj 3 min 0 rcv 3
+11-29 03:25:12.959  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:12.961  2775  2792 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+11-29 03:25:12.962  2775  2792 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+11-29 03:25:12.971  2775  2794 I BeamDlna: network changed: null -> 192.168.100.188
+11-29 03:25:12.974  2775  2794 I BeamDlna: renderer up at http://192.168.100.188:49152/description.xml
+11-29 03:25:12.975  1323  1606 D MDnsDS  : Starting MDNSD
+11-29 03:25:12.978  2801  2801 W mdnsd   : type=1400 audit(0.0:5): avc: denied { search } for name="run" dev="vdc" ino=253442 scontext=u:r:mdnsd:s0 tcontext=u:object_r:varrun_file:s0 tclass=dir permissive=0
+11-29 03:25:12.995  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:13.001  2775  2780 I art     : Do partial code cache collection, code=112KB, data=111KB
+11-29 03:25:13.001  2775  2780 I art     : After code cache collection, code=108KB, data=109KB
+11-29 03:25:13.001  2775  2780 I art     : Increasing code cache capacity to 512KB
+11-29 03:25:13.002  2775  2780 I art     : Compiler allocated 5MB to compile java.lang.Object B.z.a()
+11-29 03:25:13.012  1615  1629 I ActivityManager: Waited long enough for: ServiceRecord{366a0fa u0 com.android.calendar/.alerts.InitAlarmsService}
+11-29 03:25:13.045  2775  2780 I art     : Compiler allocated 9MB to compile void F.p.p(boolean)
+11-29 03:25:13.208  2775  2795 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+11-29 03:25:13.209  2775  2795 D         : HostConnection::get() New Host Connection established 0x748d0d098e60, tid 2795
+11-29 03:25:13.211  2775  2795 D EGL_emulation: eglCreateContext: 0x748d0c178be0: maj 3 min 0 rcv 3
+11-29 03:25:13.274  2775  2795 D EGL_emulation: eglMakeCurrent: 0x748d0c178be0: ver 3 0 (tinfo 0x748d0d1846a0)
+11-29 03:25:13.275  2775  2795 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+11-29 03:25:13.277  2775  2795 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+11-29 03:25:13.353  2775  2795 I DecoderSelector: gl renderer: android emulator opengl es translator (google swiftshader)
+11-29 03:25:13.354  2775  2795 I VideoRenderer: decoders: avc=OMX.google.h264.decoder hevc=OMX.google.hevc.decoder
+11-29 03:25:13.355  2775  2795 I AirPlayNative: AirPlay server started on port 7000
+11-29 03:25:13.358  1323  1606 D MDnsDS  : serviceRegister(2, (null), 020000445566@客厅电视, _raop._tcp, (null), (null), 7000, 235, <binary>)
+11-29 03:25:13.358  2775  2795 I BeamAirPlay: AirPlay receiver "客厅电视" on port 7000 (1920x1080, h265=true)
+11-29 03:25:13.358  1323  1606 D MDnsDS  : startMonitoring 2
+11-29 03:25:13.359  1323  1606 D MDnsDS  : triggering rescan
+11-29 03:25:13.359  1323  1606 D MDnsDS  : serviceRegister successful
+11-29 03:25:13.359  1323  1605 D MDnsDS  : Monitor poll got data pollCount = 1, 1
+11-29 03:25:13.359  1323  1605 D MDnsDS  : controlSocket shows revent= 1
+11-29 03:25:13.359  1323  1605 D MDnsDS  : MDnsSdListener::Monitor got 1
+11-29 03:25:13.359  1323  1605 D MDnsDS  : MDnsSdListener::Monitor poll rescanning - size=10, live=1
+11-29 03:25:13.359  1323  1605 D MDnsDS  : Going to poll with pollCount 2
+11-29 03:25:13.360  1323  1606 D MDnsDS  : serviceRegister(3, (null), 客厅电视, _airplay._tcp, (null), (null), 7000, 217, <binary>)
+11-29 03:25:13.360  1323  1606 D MDnsDS  : startMonitoring 3
+11-29 03:25:13.360  1323  1606 D MDnsDS  : triggering rescan
+11-29 03:25:13.360  1323  1606 D MDnsDS  : serviceRegister successful
+11-29 03:25:13.360  1323  1605 D MDnsDS  : Monitor poll got data pollCount = 2, 1
+11-29 03:25:13.360  1323  1605 D MDnsDS  : controlSocket shows revent= 1
+11-29 03:25:13.360  1323  1605 D MDnsDS  : MDnsSdListener::Monitor got 1
+11-29 03:25:13.360  1323  1605 D MDnsDS  : MDnsSdListener::Monitor poll rescanning - size=10, live=2
+11-29 03:25:13.360  1323  1605 D MDnsDS  : Going to poll with pollCount 3
+11-29 03:25:13.640  1615  1636 E WindowManager: Performed 6 layouts in a row. Skipping
+11-29 03:25:13.643  2160  2160 W IInputConnectionWrapper: reportFullscreenMode on inexistent InputConnection
+11-29 03:25:13.649  2775  2775 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+11-29 03:25:13.649  1615  1636 I ActivityManager: Displayed com.beam.tv/.ui.home.MainActivity: +1s281ms
+11-29 03:25:13.661  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:13.771  1615  1636 I WindowManager: Destroying surface Surface(name=Starting com.beam.tv) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.removeLocked:1449 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2478 com.android.server.wm.WindowManagerService.removeWindowLocked:2436 com.android.server.wm.WindowManagerService.removeWindowLocked:2305 com.android.server.wm.WindowManagerService.removeWindow:2300 com.android.server.wm.Session.remove:193 
+11-29 03:25:13.782  1615  1636 I WindowManager: Screen frozen for +1s401ms due to Window{e803b58 u0 Starting com.beam.tv}
+11-29 03:25:13.990  1323  1605 D MDnsDS  : Monitor poll got data pollCount = 3, 2
+11-29 03:25:13.990  1323  1605 D MDnsDS  : Monitor found [1].revents = 1 - calling ProcessResults
+11-29 03:25:13.990  1323  1605 D MDnsDS  : register succeeded for 3 as 客厅电视
+11-29 03:25:13.990  1323  1605 D MDnsDS  : Monitor found [2].revents = 1 - calling ProcessResults
+11-29 03:25:13.990  1323  1605 D MDnsDS  : register succeeded for 2 as 020000445566@客厅电视
+11-29 03:25:13.990  1323  1605 D MDnsDS  : controlSocket shows revent= 0
+11-29 03:25:13.990  1323  1605 D MDnsDS  : Going to poll with pollCount 3
+11-29 03:25:13.992  2775  2797 I NsdServiceManager: _airplay._tcp registered: 客厅电视
+11-29 03:25:13.992  2775  2797 I NsdServiceManager: _raop._tcp registered: 020000445566@客厅电视
+11-29 03:25:14.523  1615  2035 D AlarmManagerService: Kernel timezone updated to 0 minutes west of GMT
+11-29 03:25:14.524  1615  1649 D AlarmManagerService: Setting time of day to sec=1795922714
+11-29 03:25:14.001  1615  1649 W AlarmManagerService: Unable to set rtc to 1795922714: No such device
+11-29 03:25:14.003  1615  1615 D ConditionProviders.SCP: onReceive android.intent.action.TIME_SET
+11-29 03:25:14.005  1615  1615 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=6.7&start=23.30&end=10.0&exitAtAlarm=false STATE_TRUE reason=meetsSchedule
+11-29 03:25:14.005  1615  1615 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5&start=22.0&end=7.0&exitAtAlarm=false STATE_FALSE reason=!meetsSchedule
+11-29 03:25:14.006  1615  1615 D ConditionProviders.SCP: Scheduling evaluate for Sun Nov 29 07:00:00 UTC 2026 (1795935600000), in +3h34m45s997ms, now=Sun Nov 29 03:25:14 UTC 2026 (1795922714003)
+11-29 03:25:14.007  2060  2060 I AlarmClock: AlarmInitReceiver android.intent.action.TIME_SET
+11-29 03:25:14.014  2060  2104 V AlarmClock: AlarmInitReceiver finished
+11-29 03:25:14.844  1615  1712 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-29 03:25:15.348  1615  1636 I art     : Starting a blocking GC Explicit
+11-29 03:25:15.362  1615  1636 I art     : Explicit concurrent mark sweep GC freed 34349(1922KB) AllocSpace objects, 7(140KB) LOS objects, 27% free, 10MB/14MB, paused 795us total 13.913ms
+11-29 03:25:17.230  2775  2809 D ProfileInstaller: Installing profile for com.beam.tv
+11-29 03:25:17.260  2775  2780 I art     : Do full code cache collection, code=247KB, data=247KB
+11-29 03:25:17.260  2775  2780 I art     : After code cache collection, code=216KB, data=195KB
+11-29 03:25:19.007  1615  1629 I ActivityManager: Killing 1865:com.android.settings:CryptKeeper/1000 (adj 906): empty #17
+11-29 03:25:19.053  1615  2036 D ActivityManager: cleanUpApplicationRecord -- 1865
+11-29 03:25:19.804  1615  1838 I ActivityManager: Killing 2129:com.android.keychain/1000 (adj 906): empty #17
+11-29 03:25:19.806  1615  1829 D ActivityManager: cleanUpApplicationRecord -- 2129
+11-29 03:25:21.875  1301  1307 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:21.875  1301  1970 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (279 us)
+11-29 03:25:21.876  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:21.878  2813  2813 D         : HostConnection::get() New Host Connection established 0x77e981c2d4e0, tid 2813
+11-29 03:25:22.755  2775  2804 I AirPlayNative: video_flush
+11-29 03:25:22.770  2775  2827 I BeamCast: SetAVTransportURI VIDEO 山间湖泊 · 测试视频 <- 127.0.0.1
+11-29 03:25:22.773  2775  2775 I ExoPlayerImpl: Init 4c3c2fb [AndroidXMedia3/1.5.1] [generic_x86_64, Android SDK built for x86_64, unknown, 24]
+11-29 03:25:22.790  1615  1829 I ActivityManager: START u0 {flg=0x30000000 cmp=com.beam.tv/.ui.player.PlayerActivity} from uid 10062 on display 0
+11-29 03:25:22.795  2775  2830 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+11-29 03:25:22.829  1301  1708 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3538944
+11-29 03:25:22.831  1615  2033 D         : HostConnection::get() New Host Connection established 0x748d077379e0, tid 2033
+11-29 03:25:22.874  1615  1625 I art     : Background partial concurrent mark sweep GC freed 6420(339KB) AllocSpace objects, 2(40KB) LOS objects, 27% free, 10MB/14MB, paused 12.860ms total 28.028ms
+11-29 03:25:22.896  1615  2036 I MediaFocusControl:  AudioFocus  requestAudioFocus() from uid/pid 10062/2775 clientId=android.media.AudioManager@5ab9c3as1.c@28760eb req=1 flags=0x0
+11-29 03:25:22.897  1615  1626 I ActivityManager: START u0 {flg=0x30000000 cmp=com.beam.tv/.ui.player.PlayerActivity} from uid 10062 on display 0
+11-29 03:25:22.938  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:23.070  2775  2780 I art     : Do partial code cache collection, code=253KB, data=241KB
+11-29 03:25:23.072  2775  2780 I art     : After code cache collection, code=228KB, data=219KB
+11-29 03:25:23.072  2775  2780 I art     : Increasing code cache capacity to 1024KB
+11-29 03:25:23.158  2775  2780 I art     : Compiler allocated 5MB to compile void G0.d.<init>(java.lang.String, y0.G, java.util.List, java.util.List, D0.d, K0.b)
+11-29 03:25:23.213  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:23.243  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:23.480  1615  1636 I ActivityManager: Displayed com.beam.tv/.ui.player.PlayerActivity: +678ms
+11-29 03:25:23.522  1615  1636 I WindowManager: Destroying surface Surface(name=Starting com.beam.tv) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+11-29 03:25:23.971  2775  2780 I art     : Compiler allocated 4MB to compile void s1.G.c()
+11-29 03:25:24.367  1322  1782 I MediaPlayerService: MediaPlayerService::getOMX
+11-29 03:25:24.371  2775  2835 I OMXClient: MuxOMX ctor
+11-29 03:25:24.374  1319  1972 I OMXMaster: makeComponentInstance(OMX.google.h264.decoder) in mediacodec process
+11-29 03:25:24.406  2775  2780 I art     : Compiler allocated 6MB to compile java.util.ArrayList g2.d.g(p1.b, M1.x, long, l1.j, boolean, boolean, e3.d)
+11-29 03:25:24.428  2775  2780 I art     : Compiler allocated 7MB to compile void g2.l.n(long)
+11-29 03:25:24.444  2775  2834 I MediaCodec: [OMX.google.h264.decoder] setting surface generation to 2841601
+11-29 03:25:24.445  1319  1968 W OMXNodeInstance: [5270022:google.h264.decoder] component does not support metadata mode; using fallback
+11-29 03:25:24.445  2775  2835 E ACodec  : [OMX.google.h264.decoder] storeMetaDataInBuffers failed w/ err -1010
+11-29 03:25:24.446  1319  1946 E OMXNodeInstance: setConfig(5270022:google.h264.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+11-29 03:25:24.446  2775  2835 I ACodec  : codec does not support config priority (err -2147483648)
+11-29 03:25:24.468  1322  1782 I MediaPlayerService: MediaPlayerService::getOMX
+11-29 03:25:24.468  2775  2841 I OMXClient: MuxOMX ctor
+11-29 03:25:24.469  1319  1777 I OMXMaster: makeComponentInstance(OMX.google.aac.decoder) in mediacodec process
+11-29 03:25:24.470  1319  1946 E OMXNodeInstance: setConfig(5270023:google.aac.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+11-29 03:25:24.470  2775  2841 I ACodec  : codec does not support config priority (err -2147483648)
+11-29 03:25:24.492  1301  1970 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:24.495  1319  2843 I SoftAAC2: Reconfiguring decoder: 0->44100 Hz, 0->1 channels
+11-29 03:25:24.508  2775  2829 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+11-29 03:25:24.512  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:24.514  2840  2840 D         : HostConnection::get() New Host Connection established 0x70831982d4e0, tid 2840
+11-29 03:25:24.606  2775  2834 D MediaCodec: [OMX.google.h264.decoder] setting dataspace on output surface to #104
+11-29 03:25:24.610  1301  1708 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1384448
+11-29 03:25:24.644  2775  2834 D         : HostConnection::get() New Host Connection established 0x748d1dc14a60, tid 2834
+11-29 03:25:24.752  2775  2834 D SoftwareRenderer: setting dataspace on output surface to #104
+11-29 03:25:24.759  1314  1335 W audio_hw_generic: Not supplying enough data to HAL, expected position 57 , only wrote 0
+11-29 03:25:24.820  1301  1307 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1384448
+11-29 03:25:24.866  2775  2786 W art     : Suspending all threads took: 6.696ms
+11-29 03:25:24.898  2775  2786 I art     : Background partial concurrent mark sweep GC freed 2963(173KB) AllocSpace objects, 2(88KB) LOS objects, 26% free, 10MB/14MB, paused 18.006ms total 71.618ms
+11-29 03:25:24.958  2775  2780 I art     : Compiler allocated 5MB to compile void a.a.j(B3.a, B3.a, B3.c, F.p, int)
+11-29 03:25:24.968  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1384448
+11-29 03:25:25.016  2775  2780 I art     : Compiler allocated 5MB to compile void androidx.compose.animation.a.a(p.e0, B3.c, R.o, o.L, o.M, B3.e, N.a, F.p, int)
+11-29 03:25:25.032  2775  2780 I art     : Compiler allocated 9MB to compile void F.p.p(boolean)
+11-29 03:25:25.481  2775  2780 I art     : Do full code cache collection, code=502KB, data=488KB
+11-29 03:25:25.481  2775  2780 I art     : After code cache collection, code=458KB, data=406KB
+11-29 03:25:26.079  1301  1708 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:26.086  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:26.095  2895  2895 D         : HostConnection::get() New Host Connection established 0x7bd91d62d4e0, tid 2895
+11-29 03:25:27.528  2499  2540 D InitAlarmsService: Clearing and rescheduling alarms.
+11-29 03:25:27.556  1615  1627 I ActivityManager: Killing 2213:com.android.carrierconfig/u0a3 (adj 906): empty #17
+11-29 03:25:27.665  1615  1649 D ActivityManager: cleanUpApplicationRecord -- 2213
+11-29 03:25:27.937  2775  2780 I art     : Do partial code cache collection, code=488KB, data=452KB
+11-29 03:25:27.937  2775  2780 I art     : After code cache collection, code=488KB, data=452KB
+11-29 03:25:27.937  2775  2780 I art     : Increasing code cache capacity to 2MB
+11-29 03:25:28.379  1314  1336 D AudioFlinger: mixer(0xed6839c0) throttle end: throttle time(4)
+11-29 03:25:28.664  1314  1336 D AudioFlinger: mixer(0xed6839c0) throttle end: throttle time(3)
+11-29 03:25:30.640  1615  1691 D ConnectivityService: handleLingerComplete for NetworkAgentInfo [MOBILE (LTE) - 100]
+11-29 03:25:30.640  1615  1691 D ConnectivityService: NetworkAgentInfo [MOBILE (LTE) - 100] got DISCONNECTED, was satisfying 3
+11-29 03:25:30.640  1851  2013 D DcNetworkAgent: NetworkAgent: NetworkAgent channel lost
+11-29 03:25:30.640  1851  2013 D DcNetworkAgent: NetworkAgent: DcNetworkAgent: [unwanted]: disconnect apnContext={mApnType=default mState=CONNECTED mWaitingApns={[[ApnSettingV3] T-Mobile US, 1, 310260, epc.tmobile.com, , http://mms.msg.eng.t-mobile.com/mms/wapenc, , , , -1, *, IP, IP, true, 0, 0, 0, false, 0, 0, 0, 0, , , false]} mApnSetting={[ApnSettingV3] T-Mobile US, 1, 310260, epc.tmobile.com, , http://mms.msg.eng.t-mobile.com/mms/wapenc, , , , -1, *, IP, IP, true, 0, 0, 0, false, 0, 0, 0, 0, , , false} mReason=dataDisabled mDataEnabled=false mDependencyMet=true}
+11-29 03:25:30.682  1615  1707 D DnsEventListenerService: Logging 3 results for netId 100
+11-29 03:25:30.706  1323  1609 E Netd    : netlink response contains error (No such file or directory)
+11-29 03:25:32.153  1314  1336 D AudioFlinger: mixer(0xed6839c0) throttle end: throttle time(12)
+11-29 03:25:32.214  2775  2829 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+11-29 03:25:34.030  1301  1309 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:34.031  1301  1307 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:34.032  3205  3205 D         : HostConnection::get() New Host Connection established 0x7da9a242d4e0, tid 3205
+11-29 03:25:34.272  1766  1917 I vol.Events: writeEvent active_stream_changed STREAM_MUSIC
+11-29 03:25:34.273  1766  1917 I vol.Events: writeEvent level_changed STREAM_MUSIC 6
+11-29 03:25:34.277  1766  1766 I vol.Events: writeEvent show_dialog volume_changed keyguard=false
+11-29 03:25:34.430  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:34.601  3213  3213 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:34.602  3213  3213 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:34.621  3213  3213 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:34.624  3213  3213 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:34.631  3213  3213 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:34.631  3213  3213 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:34.633  3213  3213 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:34.639  3213  3213 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:34.639  3213  3213 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=48796, downTime=48796, deviceId=-1, source=0x101 }
+11-29 03:25:34.646  3213  3213 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=48796, downTime=48796, deviceId=-1, source=0x101 }
+11-29 03:25:34.685  3213  3213 D AndroidRuntime: Shutting down VM
+11-29 03:25:34.865  3231  3231 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:34.865  3231  3231 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:34.879  3231  3231 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:34.881  3231  3231 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:34.891  3231  3231 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:34.891  3231  3231 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:34.891  3231  3231 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:34.903  3231  3231 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:34.903  3231  3231 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=49060, downTime=49060, deviceId=-1, source=0x101 }
+11-29 03:25:34.907  3231  3231 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=49060, downTime=49060, deviceId=-1, source=0x101 }
+11-29 03:25:34.908  3231  3231 D AndroidRuntime: Shutting down VM
+11-29 03:25:34.926  3231  3241 W art     : Thread attaching while runtime is shutting down: Binder:3231_1
+11-29 03:25:34.926  3231  3241 I AndroidRuntime: NOTE: attach of thread 'Binder:3231_1' failed
+11-29 03:25:34.974  1615  2036 I MediaFocusControl:  AudioFocus  abandonAudioFocus() from uid/pid 10062/2775 clientId=android.media.AudioManager@5ab9c3as1.c@28760eb
+11-29 03:25:35.316  1615  1636 W ResourceType: Invalid package identifier when getting bag for resource number 0xffffffff
+11-29 03:25:35.320  1766  1766 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+11-29 03:25:35.382  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:35.777  1766  1766 I vol.Events: writeEvent dismiss_dialog timeout
+11-29 03:25:35.778  1766  1917 I vol.Events: writeEvent active_stream_changed UNKNOWN_STREAM_-1
+11-29 03:25:35.793  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:35.844  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:25:35.846  1615  2033 I WindowManager: Destroying surface Surface(name=VolumeDialog) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.removeLocked:1449 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2478 com.android.server.wm.WindowManagerService.removeWindowLocked:2436 com.android.server.wm.WindowManagerService.removeWindowLocked:2305 com.android.server.wm.WindowManagerService.removeWindow:2300 com.android.server.wm.Session.remove:193 
+11-29 03:25:37.783  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3538944
+11-29 03:25:37.788  1615  1838 D         : HostConnection::get() New Host Connection established 0x748d08731420, tid 1838
+11-29 03:25:37.901  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:37.938  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:38.009  2775  2819 I BeamCast: SetAVTransportURI IMAGE 海边日出 <- 127.0.0.1
+11-29 03:25:38.043  1615  1627 I WindowManager: Destroying surface Surface(name=com.beam.tv/com.beam.tv.ui.player.PlayerActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroySavedSurface:2085 com.android.server.wm.AppWindowToken.destroySavedSurfaces:506 com.android.server.wm.WindowState.clearHasSavedSurface:2123 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:847 com.android.server.wm.WindowState.removeLocked:1449 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2478 
+11-29 03:25:38.043  1615  1627 I WindowManager: Destroying surface Surface(name=SurfaceView - com.beam.tv/com.beam.tv.ui.player.PlayerActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.removeLocked:1449 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2478 com.android.server.wm.WindowManagerService.removeWindowLocked:2436 com.android.server.wm.WindowManagerService.removeWindowLocked:2305 com.android.server.wm.WindowManagerService.removeWindow:2300 com.android.server.wm.Session.remove:193 
+11-29 03:25:38.091  1615  1626 I ActivityManager: START u0 {flg=0x30000000 cmp=com.beam.tv/.ui.player.PlayerActivity} from uid 10062 on display 0
+11-29 03:25:38.129  1301  1708 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3538944
+11-29 03:25:38.131  1615  1829 D         : HostConnection::get() New Host Connection established 0x748d076a5a40, tid 1829
+11-29 03:25:38.187  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:38.319  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:38.320  1314  1336 W audio_hw_generic: Not supplying enough data to HAL, expected position 1299755 , only wrote 650880
+11-29 03:25:38.347  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:38.387  1615  1636 I ActivityManager: Displayed com.beam.tv/.ui.player.PlayerActivity: +287ms
+11-29 03:25:38.416  1615  1636 I WindowManager: Destroying surface Surface(name=Starting com.beam.tv) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.destroyOrSaveSurface:2073 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+11-29 03:25:42.373  2775  2780 I art     : Compiler allocated 5MB to compile void androidx.compose.animation.a.a(p.e0, B3.c, R.o, o.L, o.M, B3.e, N.a, F.p, int)
+11-29 03:25:44.121  1301  1970 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:44.122  1301  1307 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:44.123  3265  3265 D         : HostConnection::get() New Host Connection established 0x72d00b62d4e0, tid 3265
+11-29 03:25:44.314  2775  2827 I BeamCast: SetAVTransportURI AUDIO 夏夜晚风 <- 127.0.0.1
+11-29 03:25:44.321  1615  1829 I MediaFocusControl:  AudioFocus  requestAudioFocus() from uid/pid 10062/2775 clientId=android.media.AudioManager@5ab9c3as1.c@28760eb req=1 flags=0x0
+11-29 03:25:44.337  1322  1345 I MediaPlayerService: MediaPlayerService::getOMX
+11-29 03:25:44.344  2775  3269 I OMXClient: MuxOMX ctor
+11-29 03:25:44.356  1319  1968 I OMXMaster: makeComponentInstance(OMX.google.mp3.decoder) in mediacodec process
+11-29 03:25:44.392  1319  1777 E OMXNodeInstance: setConfig(5270024:google.mp3.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+11-29 03:25:44.392  2775  3269 I ACodec  : codec does not support config priority (err -2147483648)
+11-29 03:25:44.427  2775  2829 D AudioTrack: Client defaulted notificationFrames to 3675 for frameCount 11025
+11-29 03:25:44.431  1314  1335 W audio_hw_generic: Not supplying enough data to HAL, expected position 650886 , only wrote 650880
+11-29 03:25:44.681  2775  2780 I art     : Compiler allocated 4MB to compile void a.a.a(X2.f, X2.i, X2.h, F.p, int)
+11-29 03:25:45.336  2775  2780 I art     : Do full code cache collection, code=1017KB, data=895KB
+11-29 03:25:45.336  2775  2780 I art     : After code cache collection, code=924KB, data=760KB
+11-29 03:25:48.361  1301  1307 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:48.361  1301  1708 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:48.406  3275  3275 D         : HostConnection::get() New Host Connection established 0x76a1d782d4e0, tid 3275
+11-29 03:25:49.275  3279  3279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:49.276  3279  3279 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:49.290  3279  3279 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:49.292  3279  3279 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:49.301  3279  3279 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:49.301  3279  3279 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:49.301  3279  3279 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:49.305  3279  3279 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:49.306  3279  3279 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=63462, downTime=63462, deviceId=-1, source=0x101 }
+11-29 03:25:49.307  3279  3279 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=63462, downTime=63462, deviceId=-1, source=0x101 }
+11-29 03:25:49.308  1615  1627 I MediaFocusControl:  AudioFocus  abandonAudioFocus() from uid/pid 10062/2775 clientId=android.media.AudioManager@5ab9c3as1.c@28760eb
+11-29 03:25:49.312  3279  3279 D AndroidRuntime: Shutting down VM
+11-29 03:25:49.314  1615  1838 I ActivityManager: Killing 2019:com.android.cellbroadcastreceiver/u0a4 (adj 906): empty #17
+11-29 03:25:49.341  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 3538944
+11-29 03:25:49.365  1615  1626 D ActivityManager: cleanUpApplicationRecord -- 2019
+11-29 03:25:49.446  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:49.498  2775  2792 D EGL_emulation: eglMakeCurrent: 0x748d1b3a2740: ver 3 0 (tinfo 0x748d1b3a5da0)
+11-29 03:25:49.600  1615  1649 I WindowManager: Destroying surface Surface(name=com.beam.tv/com.beam.tv.ui.player.PlayerActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2014 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:881 com.android.server.wm.WindowState.removeLocked:1449 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2478 com.android.server.wm.WindowManagerService.removeWindowLocked:2436 com.android.server.wm.WindowManagerService.removeWindowLocked:2305 com.android.server.wm.WindowManagerService.removeWindow:2300 com.android.server.wm.Session.remove:193 
+11-29 03:25:51.345  1301  1307 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:51.346  1301  1970 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:51.347  3292  3292 D         : HostConnection::get() New Host Connection established 0x7807ec02d4e0, tid 3292
+11-29 03:25:52.310  3295  3295 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:52.311  3295  3295 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:52.326  3295  3295 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:52.328  3295  3295 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:52.337  3295  3295 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:52.337  3295  3295 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:52.337  3295  3295 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:52.341  3295  3295 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:52.342  3295  3295 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=66499, downTime=66499, deviceId=-1, source=0x101 }
+11-29 03:25:52.346  3295  3295 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=66499, downTime=66499, deviceId=-1, source=0x101 }
+11-29 03:25:52.347  3295  3295 D AndroidRuntime: Shutting down VM
+11-29 03:25:52.366  1314  1336 W audio_hw_generic: Not supplying enough data to HAL, expected position 1410616 , only wrote 1031760
+11-29 03:25:53.067  3306  3306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:53.069  3306  3306 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:53.082  3306  3306 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:53.085  3306  3306 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:53.095  3306  3306 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:53.095  3306  3306 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:53.095  3306  3306 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:53.099  3306  3306 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:53.101  3306  3306 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=67257, downTime=67257, deviceId=-1, source=0x101 }
+11-29 03:25:53.105  3306  3306 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=67257, downTime=67257, deviceId=-1, source=0x101 }
+11-29 03:25:53.109  3306  3306 D AndroidRuntime: Shutting down VM
+11-29 03:25:53.844  3316  3316 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:53.845  3316  3316 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:53.858  3316  3316 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:53.860  3316  3316 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:53.869  3316  3316 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:53.869  3316  3316 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:53.869  3316  3316 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:53.872  3316  3316 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:53.874  3316  3316 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=68031, downTime=68031, deviceId=-1, source=0x101 }
+11-29 03:25:53.876  3316  3316 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_RIGHT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=68031, downTime=68031, deviceId=-1, source=0x101 }
+11-29 03:25:53.877  3316  3316 D AndroidRuntime: Shutting down VM
+11-29 03:25:54.504  1301  1970 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:54.505  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:54.507  3328  3328 D         : HostConnection::get() New Host Connection established 0x73ea7e22d4e0, tid 3328
+11-29 03:25:55.453  3331  3331 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:55.454  3331  3331 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:55.468  3331  3331 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:55.470  3331  3331 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:55.477  3331  3331 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:55.478  3331  3331 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:55.478  3331  3331 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:55.482  3331  3331 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:55.483  3331  3331 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=69639, downTime=69639, deviceId=-1, source=0x101 }
+11-29 03:25:55.485  3331  3331 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=69639, downTime=69639, deviceId=-1, source=0x101 }
+11-29 03:25:55.486  2775  2780 I art     : Do partial code cache collection, code=1011KB, data=843KB
+11-29 03:25:55.486  2775  2780 I art     : After code cache collection, code=1008KB, data=841KB
+11-29 03:25:55.486  2775  2780 I art     : Increasing code cache capacity to 3MB
+11-29 03:25:55.487  3331  3331 D AndroidRuntime: Shutting down VM
+11-29 03:25:57.516  1301  1307 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:25:57.518  1301  1309 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:25:57.519  3343  3343 D         : HostConnection::get() New Host Connection established 0x74acc902d4e0, tid 3343
+11-29 03:25:58.410  3346  3346 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:58.411  3346  3346 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:58.425  3346  3346 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:58.427  3346  3346 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:58.435  3346  3346 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:58.435  3346  3346 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:58.435  3346  3346 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:58.439  3346  3346 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:58.441  3346  3346 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=72597, downTime=72597, deviceId=-1, source=0x101 }
+11-29 03:25:58.452  2775  2780 I art     : Compiler allocated 4MB to compile boolean androidx.compose.ui.focus.b.b(android.view.KeyEvent, B3.a)
+11-29 03:25:58.453  3346  3346 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=72597, downTime=72597, deviceId=-1, source=0x101 }
+11-29 03:25:58.454  3346  3346 D AndroidRuntime: Shutting down VM
+11-29 03:25:58.494  2775  2780 I art     : Compiler allocated 7MB to compile java.lang.Object v.b.h(java.lang.Object, java.lang.Object)
+11-29 03:25:59.574  3356  3356 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:59.574  3356  3356 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:59.589  3356  3356 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:59.591  3356  3356 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:59.599  3356  3356 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:59.599  3356  3356 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:59.599  3356  3356 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:59.603  3356  3356 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:59.604  3356  3356 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=73761, downTime=73761, deviceId=-1, source=0x101 }
+11-29 03:25:59.606  3356  3356 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=73761, downTime=73761, deviceId=-1, source=0x101 }
+11-29 03:25:59.607  3356  3356 D AndroidRuntime: Shutting down VM
+11-29 03:25:59.722  3366  3366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:59.723  3366  3366 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:59.737  3366  3366 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:59.739  3366  3366 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:59.749  3366  3366 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:59.749  3366  3366 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:59.749  3366  3366 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:59.753  3366  3366 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:59.754  3366  3366 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=73911, downTime=73911, deviceId=-1, source=0x101 }
+11-29 03:25:59.758  3366  3366 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=73911, downTime=73911, deviceId=-1, source=0x101 }
+11-29 03:25:59.759  3366  3366 D AndroidRuntime: Shutting down VM
+11-29 03:25:59.878  3376  3376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:25:59.879  3376  3376 D AndroidRuntime: CheckJNI is OFF
+11-29 03:25:59.893  3376  3376 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:25:59.895  3376  3376 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:25:59.904  3376  3376 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:25:59.904  3376  3376 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:25:59.905  3376  3376 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:25:59.908  3376  3376 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:25:59.910  3376  3376 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=74067, downTime=74067, deviceId=-1, source=0x101 }
+11-29 03:25:59.914  3376  3376 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=74067, downTime=74067, deviceId=-1, source=0x101 }
+11-29 03:25:59.915  3376  3376 D AndroidRuntime: Shutting down VM
+11-29 03:26:00.010  1766  1969 D EGL_emulation: eglMakeCurrent: 0x748d0d4844e0: ver 3 0 (tinfo 0x748d0d4937e0)
+11-29 03:26:00.065  3386  3386 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 03:26:00.066  3386  3386 D AndroidRuntime: CheckJNI is OFF
+11-29 03:26:00.090  3386  3386 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+11-29 03:26:00.094  3386  3386 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+11-29 03:26:00.115  3386  3386 E memtrack: Couldn't load memtrack module (No such file or directory)
+11-29 03:26:00.115  3386  3386 E android.os.Debug: failed to load memtrack module: -2
+11-29 03:26:00.115  3386  3386 I Radio-JNI: register_android_hardware_Radio DONE
+11-29 03:26:00.119  3386  3386 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 03:26:00.121  3386  3386 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=74277, downTime=74277, deviceId=-1, source=0x101 }
+11-29 03:26:00.123  3386  3386 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_CENTER, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=74277, downTime=74277, deviceId=-1, source=0x101 }
+11-29 03:26:00.124  3386  3386 D AndroidRuntime: Shutting down VM
+11-29 03:26:00.142  2775  2780 I art     : Compiler allocated 6MB to compile void a3.G.d(F.p, int)
+11-29 03:26:02.156  1301  1970 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+11-29 03:26:02.157  1301  1307 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+11-29 03:26:02.159  3399  3399 D         : HostConnection::get() New Host Connection established 0x70248642d4e0, tid 3399

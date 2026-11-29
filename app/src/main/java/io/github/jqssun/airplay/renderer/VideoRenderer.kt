@@ -236,7 +236,8 @@ class VideoRenderer(ctx: Context) {
             setInteger(MediaFormat.KEY_COLOR_TRANSFER, MediaFormat.COLOR_TRANSFER_SDR_VIDEO)
         }
         if (android.os.Build.VERSION.SDK_INT >= 29) {
-            setInteger(MediaFormat.KEY_ALLOW_FRAME_DROP, if (keyAllowFrameDrop) 1 else 0)
+            // MediaFormat.KEY_ALLOW_FRAME_DROP (public in 31, honoured by codecs since 29)
+            setInteger("allow-frame-drop", if (keyAllowFrameDrop) 1 else 0)
         }
     }
 

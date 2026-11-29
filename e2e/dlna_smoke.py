@@ -98,6 +98,49 @@ def cast(url, meta):
     avt("Play", "<Speed>1</Speed>")
 
 
+def airplay_info():
+    """GET /info the way an iPhone does before connecting; returns the raw response."""
+    import socket
+    sock = socket.create_connection(("127.0.0.1", 7000), timeout=5)
+    sock.sendall(b"GET /info RTSP/1.0\r\nCSeq: 1\r\nUser-Agent: AirPlay/690.7.1\r\n\r\n")
+    data = b""
+    try:
+        while True:
+            chunk = sock.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+            if b"bplist00" in data and len(data) > 400:
+                break
+    except socket.timeout:
+        pass
+    sock.close()
+    return data
+
+
+def check_airplay():
+    print("== airplay")
+    api = int(adb("shell", "getprop", "ro.build.version.sdk", capture=True).decode().strip() or 0)
+    if api < 24:
+        print("  skip: AirPlay needs Android 7.0+")
+        return
+    resp = b""
+    for _ in range(15):
+        try:
+            resp = airplay_info()
+            if resp:
+                break
+        except Exception as e:
+            print("  waiting for AirPlay:", repr(e))
+        time.sleep(2)
+    check(resp.startswith(b"RTSP/1.0 200"), "AirPlay /info answers 200: " + repr(resp[:40]))
+    check(b"bplist00" in resp, "AirPlay /info returns a binary plist")
+    log = adb("logcat", "-d", "-s", "BeamAirPlay", capture=True).decode(errors="replace")
+    check("AirPlay receiver" in log, "AirPlay receiver started (logcat)")
+    for line in log.splitlines()[-6:]:
+        print("   ", line)
+
+
 def main():
     print("== launch")
     adb("shell", "am", "start", "-n", "com.beam.tv/.ui.home.MainActivity")
@@ -122,6 +165,8 @@ def main():
     sink = field(soap("urn:schemas-upnp-org:service:ConnectionManager:1", "/ConnectionManager/control", "GetProtocolInfo").replace("<InstanceID>0</InstanceID>", ""), "Sink")
     check(sink is not None and "video/mp4" in sink, "GetProtocolInfo lists video/mp4")
     check(state() == "NO_MEDIA_PRESENT", "initial state NO_MEDIA_PRESENT")
+
+    check_airplay()
 
     print("== video")
     cast(f"{MEDIA}/video.mp4", didl("山间湖泊 · 测试视频", "object.item.videoItem", "video/mp4", f"{MEDIA}/video.mp4"))
@@ -148,6 +193,9 @@ def main():
     check(wait_state("PLAYING", 10), "resume -> PLAYING")
 
     print("== remote keys")
+    focus = adb("shell", "dumpsys", "window", capture=True).decode(errors="replace")
+    focus = next((l.strip() for l in focus.splitlines() if "mCurrentFocus" in l), "?")
+    print("  focus:", focus)
     adb("shell", "input", "keyevent", "DPAD_CENTER")
     check(wait_state("PAUSED_PLAYBACK", 10), "remote OK key pauses")
     adb("shell", "input", "keyevent", "DPAD_CENTER")
@@ -200,10 +248,17 @@ if __name__ == "__main__":
         failures.append(f"exception: {e!r}")
         print("  FAIL", repr(e))
     log = adb("logcat", "-d", capture=True).decode(errors="replace")
-    crashes = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime: " in l and "com.beam.tv" in l]
+    lines = log.splitlines()
+    # Only our own process counts: system apps on CI images crash on their own sometimes.
+    crashes = [
+        lines[i + 1] for i, l in enumerate(lines[:-1])
+        if "FATAL EXCEPTION" in l and "Process: com.beam.tv" in lines[i + 1]
+    ] + [l for l in lines if ">>> com.beam.tv <<<" in l]
     with open(os.path.join(SHOTS, "logcat.txt"), "w") as f:
         f.write(log)
-    check(not any("FATAL EXCEPTION" in l for l in crashes), "no crashes in logcat")
+    for c in crashes:
+        print("   ", c)
+    check(not crashes, "no Beam crashes in logcat (Java or native)")
     print(f"\n{len(failures)} failure(s)")
     for f in failures:
         print(" -", f)

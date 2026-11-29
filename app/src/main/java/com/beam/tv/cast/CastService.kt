@@ -15,6 +15,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.beam.tv.Prefs
 import com.beam.tv.R
+import com.beam.tv.airplay.AirPlay
 import com.beam.tv.dlna.DlnaRenderer
 import com.beam.tv.ui.home.MainActivity
 
@@ -32,11 +33,13 @@ class CastService : Service() {
             // Some TV ROMs reject foreground services; keep running as a plain service.
         }
         DlnaRenderer.start(this)
+        AirPlay.start(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
 
     override fun onDestroy() {
+        AirPlay.stop()
         DlnaRenderer.stop()
         super.onDestroy()
     }

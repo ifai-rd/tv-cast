@@ -2,6 +2,8 @@ package com.beam.tv.ui.player
 
 import android.os.Build
 import android.view.KeyEvent as AndroidKeyEvent
+import android.view.SurfaceHolder
+import android.view.SurfaceView
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -20,6 +22,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -70,7 +73,9 @@ import androidx.tv.material3.Text
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
 import coil.request.ImageRequest
+import com.beam.tv.airplay.AirPlay
 import com.beam.tv.cast.CastCenter
+import com.beam.tv.cast.CastSource
 import com.beam.tv.cast.MediaInfo
 import com.beam.tv.cast.MediaKind
 import com.beam.tv.cast.Progress
@@ -142,7 +147,8 @@ fun PlayerScreen(
         }
     }
 
-    val playable = m.kind != MediaKind.IMAGE
+    // AirPlay music and mirroring are driven from the phone; the remote only dismisses them.
+    val playable = m.kind == MediaKind.VIDEO || (m.kind == MediaKind.AUDIO && m.source == CastSource.DLNA)
     val currentState by rememberUpdatedState(state)
     val currentPlayable by rememberUpdatedState(playable)
 
@@ -187,6 +193,7 @@ fun PlayerScreen(
             MediaKind.VIDEO -> VideoSurface(m)
             MediaKind.AUDIO -> AudioStage(m, state, progress)
             MediaKind.IMAGE -> PhotoStage(m, sender)
+            MediaKind.MIRROR -> MirrorStage()
         }
 
         if (m.kind == MediaKind.VIDEO) {
@@ -367,7 +374,53 @@ private fun AudioStage(m: MediaInfo, state: TransportState, progress: Progress) 
                     modifier = Modifier.width(780.dp),
                 )
                 VSpace(46.dp)
-                Text("确认键 暂停 · 左右键 快退 / 快进 10 秒 · 返回键 结束投屏", style = Beam.Caption2)
+                Text(
+                    if (m.source == CastSource.AIRPLAY) "在 iPhone 上控制播放 · 返回键 收起画面"
+                    else "确认键 暂停 · 左右键 快退 / 快进 10 秒 · 返回键 结束投屏",
+                    style = Beam.Caption2,
+                )
+            }
+        }
+    }
+}
+
+// ---- AirPlay screen mirroring ------------------------------------------------------
+
+@Composable
+private fun MirrorStage() {
+    val aspect by AirPlay.mirrorAspect.collectAsState()
+    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+        AndroidView(
+            factory = { ctx ->
+                SurfaceView(ctx).apply {
+                    isFocusable = false
+                    holder.addCallback(object : SurfaceHolder.Callback {
+                        override fun surfaceCreated(holder: SurfaceHolder) = AirPlay.setMirrorSurface(holder.surface)
+                        override fun surfaceChanged(holder: SurfaceHolder, format: Int, w: Int, h: Int) =
+                            AirPlay.setMirrorSurface(holder.surface)
+                        override fun surfaceDestroyed(holder: SurfaceHolder) = AirPlay.clearMirrorSurface(holder.surface)
+                    })
+                }
+            },
+            modifier = Modifier.aspectRatio(aspect.coerceIn(0.3f, 4f), matchHeightConstraintsFirst = aspect < 16f / 9f),
+        )
+    }
+    var labelVisible by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        delay(4_000)
+        labelVisible = false
+    }
+    Box(Modifier.fillMaxSize().padding(horizontal = Beam.SAFE_H.dp, vertical = Beam.SAFE_V.dp)) {
+        AnimatedVisibility(visible = labelVisible, enter = fadeIn(), exit = fadeOut(tween(800))) {
+            Row(
+                Modifier
+                    .background(Color.Black.copy(alpha = 0.45f), RoundedCornerShape(50))
+                    .padding(horizontal = 22.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("屏幕镜像", style = Beam.Caption2.copy(color = Color.White))
+                HSpace(14.dp)
+                Text("在 iPhone 上停止镜像即可结束", style = Beam.Caption2.copy(color = Color.White.copy(alpha = 0.75f)))
             }
         }
     }

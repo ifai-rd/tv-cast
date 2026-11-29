@@ -43,11 +43,13 @@ import com.beam.tv.ui.HSpace
 import com.beam.tv.ui.StatusDot
 import com.beam.tv.ui.VSpace
 import com.beam.tv.ui.theme.Beam
+import com.beam.tv.airplay.AirPlay
 
 @Composable
 fun HomeScreen(onGuide: (Guide) -> Unit, onSettings: () -> Unit, interactive: Boolean) {
     val name by Prefs.deviceName.collectAsState()
     val status by DlnaRenderer.status.collectAsState()
+    val airplay by AirPlay.status.collectAsState()
     val requesters = remember { List(Guide.entries.size + 1) { FocusRequester() } }
     var lastFocused by remember { mutableIntStateOf(0) }
 
@@ -88,7 +90,13 @@ fun HomeScreen(onGuide: (Guide) -> Unit, onSettings: () -> Unit, interactive: Bo
         VSpace(22.dp)
         Text(
             buildString {
-                append(if (status.running) "DLNA 已开启" else "DLNA 未就绪")
+                append(
+                    when {
+                        !status.running -> "DLNA 未就绪"
+                        airplay == AirPlay.Status.RUNNING -> "AirPlay 与 DLNA 已开启"
+                        else -> "DLNA 已开启"
+                    }
+                )
                 status.ip?.let { append(" · ").append(it) }
                 append(" · 无广告")
             },

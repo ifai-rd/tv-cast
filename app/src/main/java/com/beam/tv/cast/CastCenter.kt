@@ -72,6 +72,15 @@ object CastCenter {
     var onStateChanged: (() -> Unit)? = null
     var onVolumeChanged: (() -> Unit)? = null
 
+    /**
+     * Called (on the main thread) when an AirPlay item leaves the screen for any reason:
+     * the viewer pressed Back, another item replaced it, or it ended.
+     */
+    var onAirPlayItemEnded: ((MediaInfo) -> Unit)? = null
+
+    /** True while the current item is rendered outside ExoPlayer (AirPlay mirroring or music). */
+    private var external = false
+
     private var playRequested = false
 
     private val audio: AudioManager by lazy { app.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
@@ -90,6 +99,7 @@ object CastCenter {
             main.removeCallbacks(autoPlayRunnable)
             _error.value = null
             _sender.value = senderAddress
+            external = false
             setMedia(info)
             playRequested = false
             if (info.kind == MediaKind.IMAGE) {
@@ -119,6 +129,7 @@ object CastCenter {
         main.removeCallbacks(autoPlayRunnable)
         main.removeCallbacks(closeRunnable)
         val m = _media.value ?: return@onMain
+        if (external) return@onMain
         playRequested = true
         if (m.kind == MediaKind.IMAGE) {
             setState(TransportState.PLAYING)
@@ -135,6 +146,7 @@ object CastCenter {
     fun pause(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         val m = _media.value ?: return@onMain
+        if (external) return@onMain
         if (m.kind == MediaKind.IMAGE) setState(TransportState.PAUSED)
         else {
             player?.playWhenReady = false
@@ -157,14 +169,91 @@ object CastCenter {
         _remoteActivity.value++
     }
 
+    // ---- AirPlay (main thread only) -------------------------------------------
+
+    /** An AirPlay sender handed us a stream URL (usually HLS) to play from [startMs]. */
+    fun playStream(info: MediaInfo, startMs: Long, senderName: String?) {
+        main.removeCallbacks(closeRunnable)
+        main.removeCallbacks(autoPlayRunnable)
+        _error.value = null
+        _sender.value = senderName
+        external = false
+        setMedia(info)
+        val p = ensurePlayer()
+        p.setMediaItem(
+            MediaItem.Builder().setUri(info.uri)
+                .setMediaMetadata(MediaMetadata.Builder().setTitle(info.title).build())
+                .build(),
+            startMs.coerceAtLeast(0),
+        )
+        playRequested = true
+        p.playWhenReady = true
+        p.prepare()
+        setState(TransportState.TRANSITIONING)
+        startTicker()
+        showPlayer()
+    }
+
+    /** Show an item that another engine renders (mirroring surface, AirPlay audio). */
+    fun showExternal(info: MediaInfo, state: TransportState, senderName: String?) {
+        main.removeCallbacks(closeRunnable)
+        main.removeCallbacks(autoPlayRunnable)
+        if (!external) {
+            player?.let { it.stop(); it.clearMediaItems() }
+            playRequested = false
+        }
+        _error.value = null
+        _sender.value = senderName
+        external = true
+        setMedia(info)
+        setState(state)
+        showPlayer()
+    }
+
+    /** Update metadata of the external item on screen without bringing the player forward. */
+    fun updateExternal(info: MediaInfo) {
+        val cur = _media.value ?: return
+        if (!external || cur.kind != info.kind) return
+        setMedia(info)
+    }
+
+    fun externalProgress(posMs: Long, durMs: Long) {
+        if (!external) return
+        positionMs = posMs
+        durationMs = durMs
+        _progress.value = Progress(posMs, durMs, durMs)
+    }
+
+    fun externalState(s: TransportState) {
+        if (external) setState(s)
+    }
+
+    /** The AirPlay sender ended an item of [kind] (null = anything from AirPlay). */
+    fun endAirPlay(kind: MediaKind?) {
+        val cur = _media.value ?: return
+        if (cur.source != CastSource.AIRPLAY || (kind != null && cur.kind != kind)) return
+        main.removeCallbacks(autoPlayRunnable)
+        main.removeCallbacks(closeRunnable)
+        if (!external) {
+            player?.stop()
+            player?.clearMediaItems()
+        }
+        external = false
+        playRequested = false
+        setMedia(null)
+        setState(TransportState.NO_MEDIA)
+    }
+
     // ---- Remote-control actions from the TV UI -------------------------------
 
     fun togglePlay(): Unit = onMain {
+        if (external) return@onMain
         val p = player ?: return@onMain
         if (p.isPlaying || (p.playWhenReady && p.playbackState == Player.STATE_BUFFERING)) pause() else play()
     }
 
     fun seekBy(deltaMs: Long): Unit = onMain {
+        if (external) return@onMain
         val p = player ?: return@onMain
         val dur = p.duration.takeIf { it != C.TIME_UNSET } ?: Long.MAX_VALUE
         p.seekTo((p.currentPosition + deltaMs).coerceIn(0, dur))
@@ -175,8 +264,11 @@ object CastCenter {
     fun stopByUser(): Unit = onMain {
         main.removeCallbacks(autoPlayRunnable)
         main.removeCallbacks(closeRunnable)
-        player?.stop()
-        player?.clearMediaItems()
+        if (!external) {
+            player?.stop()
+            player?.clearMediaItems()
+        }
+        external = false
         playRequested = false
         setMedia(null)
         setState(TransportState.NO_MEDIA)
@@ -220,7 +312,7 @@ object CastCenter {
     }
 
     private val closeRunnable = Runnable {
-        if (currentState == TransportState.STOPPED) {
+        if (currentState == TransportState.STOPPED && !external) {
             player?.clearMediaItems()
             setMedia(null)
             setState(TransportState.NO_MEDIA)
@@ -240,6 +332,7 @@ object CastCenter {
     }
 
     private fun tick() {
+        if (external) return
         val p = player ?: return
         val dur = p.duration.takeIf { it != C.TIME_UNSET && it > 0 } ?: 0
         positionMs = p.currentPosition.coerceAtLeast(0)
@@ -280,6 +373,7 @@ object CastCenter {
     }
 
     private fun updateState() {
+        if (external) return
         val p = player ?: return
         val m = _media.value ?: return
         if (m.kind == MediaKind.IMAGE) return
@@ -300,6 +394,12 @@ object CastCenter {
     }
 
     private fun setMedia(info: MediaInfo?) {
+        val prev = currentMedia
+        if (prev != null && prev.source == CastSource.AIRPLAY &&
+            (info == null || info.source != CastSource.AIRPLAY || info.kind != prev.kind)
+        ) {
+            onAirPlayItemEnded?.invoke(prev)
+        }
         currentMedia = info
         _media.value = info
         if (info == null) {

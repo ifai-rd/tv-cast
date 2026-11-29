@@ -51,12 +51,23 @@ class MiniHttpServer(private val handler: (HttpRequest) -> HttpResponse) {
     val port: Int get() = socket?.localPort ?: 0
 
     fun start(preferredPort: Int) {
-        val ss = ServerSocket()
-        ss.reuseAddress = true
-        try {
-            ss.bind(InetSocketAddress(preferredPort))
-        } catch (e: IOException) {
-            ss.bind(InetSocketAddress(0))
+        // Phones remember the port from discovery, so try hard to keep it. Right after a
+        // restart the old listener can take a moment to release it (seen on Android 7).
+        var bound: ServerSocket? = null
+        for (attempt in 0 until 10) {
+            val s = ServerSocket().apply { reuseAddress = true }
+            try {
+                s.bind(InetSocketAddress(preferredPort))
+                bound = s
+                break
+            } catch (e: IOException) {
+                try { s.close() } catch (_: IOException) {}
+                Thread.sleep(300)
+            }
+        }
+        val ss = bound ?: ServerSocket().apply {
+            reuseAddress = true
+            bind(InetSocketAddress(0))
         }
         socket = ss
         val workers = Executors.newFixedThreadPool(8)

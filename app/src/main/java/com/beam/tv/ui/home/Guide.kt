@@ -47,13 +47,13 @@ enum class Guide(
     IPHONE(
         Icons.Rounded.PhoneIphone,
         "iPhone 与 iPad",
-        "从 App 内投屏",
+        "屏幕镜像、AirPlay",
         listOf(
             "让 iPhone 和电视连接同一个 Wi‑Fi。",
-            "打开腾讯视频、爱奇艺、优酷、哔哩哔哩等 App，开始播放视频。",
-            "点击播放画面右上角的「TV」或「投屏」图标，在列表中选择这台电视。",
+            "镜像整个屏幕：打开控制中心，轻点「屏幕镜像」，选择这台电视。",
+            "播放音乐或视频：在播放界面轻点 AirPlay 图标，选择这台电视。国内视频 App 也可以用「TV」投屏按钮。",
         ),
-        "控制中心里的「屏幕镜像」使用的是 AirPlay 协议，将在后续版本中支持。",
+        "AirPlay 需要电视为 Android 7.0 及以上；更老的电视仍可通过 App 内的「TV」投屏按钮使用。",
     ),
     ANDROID(
         Icons.Rounded.PhoneAndroid,
@@ -75,7 +75,7 @@ enum class Guide(
             "音乐：支持投放到 DLNA 设备的音乐 App，以及系统音乐播放器。",
             "照片：支持 DLNA 投屏的相册或文件管理 App，照片会以全屏方式展示。",
         ),
-        "只要 App 支持 DLNA 投屏就能使用。遥控器：确认键暂停或继续，左右键快退快进 10 秒，返回键结束投屏。",
+        "App 支持 DLNA 或 AirPlay 投屏即可使用。遥控器：确认键暂停或继续，左右键快退快进 10 秒，返回键结束投屏。",
     );
 
     companion object {
